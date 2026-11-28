@@ -1895,12 +1895,12 @@
    "por": {
     "statut": "partiel",
     "matchs": 4,
-    "termines": 0
+    "termines": 2
    },
    "ned": {
     "statut": "partiel",
     "matchs": 3,
-    "termines": 0
+    "termines": 1
    },
    "bel": {
     "statut": "partiel",
@@ -1928,6 +1928,6 @@
     "termines": 1
    }
   },
-  "maj": "2026-11-28T17:04:01Z"
+  "maj": "2026-11-28T17:34:26Z"
  }
 }
