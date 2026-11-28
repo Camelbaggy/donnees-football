@@ -1895,7 +1895,7 @@
    "por": {
     "statut": "partiel",
     "matchs": 4,
-    "termines": 2
+    "termines": 3
    },
    "ned": {
     "statut": "partiel",
@@ -1918,9 +1918,9 @@
     "termines": 1
    },
    "gre": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 3,
-    "termines": 2
+    "termines": 3
    },
    "nor": {
     "statut": "complet",
@@ -1928,6 +1928,6 @@
     "termines": 2
    }
   },
-  "maj": "2026-11-28T19:47:05Z"
+  "maj": "2026-11-28T20:07:37Z"
  }
 }
