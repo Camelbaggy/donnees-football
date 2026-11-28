@@ -1905,7 +1905,7 @@
    "bel": {
     "statut": "partiel",
     "matchs": 4,
-    "termines": 0
+    "termines": 1
    },
    "tur": {
     "statut": "partiel",
@@ -1920,14 +1920,14 @@
    "gre": {
     "statut": "partiel",
     "matchs": 3,
-    "termines": 0
+    "termines": 2
    },
    "nor": {
     "statut": "partiel",
     "matchs": 2,
-    "termines": 0
+    "termines": 1
    }
   },
-  "maj": "2026-11-28T15:13:39Z"
+  "maj": "2026-11-28T17:04:01Z"
  }
 }
