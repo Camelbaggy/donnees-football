@@ -1913,9 +1913,9 @@
     "termines": 2
    },
    "aut": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 2,
-    "termines": 1
+    "termines": 2
    },
    "gre": {
     "statut": "complet",
@@ -1928,6 +1928,6 @@
     "termines": 2
    }
   },
-  "maj": "2026-11-28T20:07:37Z"
+  "maj": "2026-11-28T20:33:00Z"
  }
 }
