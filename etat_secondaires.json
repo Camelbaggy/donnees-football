@@ -1930,7 +1930,7 @@
    "gre": {
     "statut": "partiel",
     "matchs": 4,
-    "termines": 1
+    "termines": 2
    },
    "nor": {
     "statut": "partiel",
@@ -1938,6 +1938,6 @@
     "termines": 1
    }
   },
-  "maj": "2026-11-29T17:03:28Z"
+  "maj": "2026-11-29T17:34:40Z"
  }
 }
