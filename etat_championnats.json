@@ -149,7 +149,7 @@
    "fl1": {
     "statut": "partiel",
     "matchs": 3,
-    "termines": 0
+    "termines": 1
    },
    "fl2": {
     "statut": "aucun_match",
@@ -169,7 +169,7 @@
    "sa": {
     "statut": "partiel",
     "matchs": 4,
-    "termines": 1
+    "termines": 2
    },
    "bl": {
     "statut": "partiel",
@@ -177,6 +177,6 @@
     "termines": 0
    }
   },
-  "maj": "2026-11-29T15:11:13Z"
+  "maj": "2026-11-29T16:02:26Z"
  }
 }
