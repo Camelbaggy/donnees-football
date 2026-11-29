@@ -164,7 +164,7 @@
    "liga": {
     "statut": "partiel",
     "matchs": 4,
-    "termines": 1
+    "termines": 2
    },
    "sa": {
     "statut": "partiel",
@@ -177,6 +177,6 @@
     "termines": 1
    }
   },
-  "maj": "2026-11-29T16:42:45Z"
+  "maj": "2026-11-29T17:23:55Z"
  }
 }
