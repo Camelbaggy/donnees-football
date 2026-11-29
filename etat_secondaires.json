@@ -1,35 +1,4 @@
 {
- "2026-09-29": {
-  "statut": "aucun_match",
-  "ligues": {
-   "nor": {
-    "statut": "aucun_match",
-    "matchs": 0,
-    "termines": 0
-   },
-   "por": {
-    "statut": "aucun_match",
-    "matchs": 0,
-    "termines": 0
-   },
-   "ned": {
-    "statut": "aucun_match",
-    "matchs": 0,
-    "termines": 0
-   },
-   "bel": {
-    "statut": "aucun_match",
-    "matchs": 0,
-    "termines": 0
-   },
-   "gre": {
-    "statut": "aucun_match",
-    "matchs": 0,
-    "termines": 0
-   }
-  },
-  "maj": "2026-11-26T06:42:50Z"
- },
  "2026-09-30": {
   "statut": "aucun_match",
   "ligues": {
@@ -1951,7 +1920,7 @@
    "tur": {
     "statut": "partiel",
     "matchs": 3,
-    "termines": 0
+    "termines": 1
    },
    "aut": {
     "statut": "partiel",
@@ -1969,6 +1938,6 @@
     "termines": 0
    }
   },
-  "maj": "2026-11-28T23:10:30Z"
+  "maj": "2026-11-29T12:40:43Z"
  }
 }
