@@ -1910,7 +1910,7 @@
    "ned": {
     "statut": "partiel",
     "matchs": 5,
-    "termines": 2
+    "termines": 3
    },
    "bel": {
     "statut": "partiel",
@@ -1935,9 +1935,9 @@
    "nor": {
     "statut": "partiel",
     "matchs": 5,
-    "termines": 0
+    "termines": 1
    }
   },
-  "maj": "2026-11-29T15:32:11Z"
+  "maj": "2026-11-29T15:52:18Z"
  }
 }
