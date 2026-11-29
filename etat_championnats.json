@@ -178,5 +178,41 @@
    }
   },
   "maj": "2026-11-29T22:09:36Z"
+ },
+ "2026-11-30": {
+  "statut": "partiel",
+  "ligues": {
+   "fl1": {
+    "statut": "aucun_match",
+    "matchs": 0,
+    "termines": 0
+   },
+   "fl2": {
+    "statut": "aucun_match",
+    "matchs": 0,
+    "termines": 0
+   },
+   "pl": {
+    "statut": "aucun_match",
+    "matchs": 0,
+    "termines": 0
+   },
+   "liga": {
+    "statut": "partiel",
+    "matchs": 1,
+    "termines": 0
+   },
+   "sa": {
+    "statut": "partiel",
+    "matchs": 2,
+    "termines": 0
+   },
+   "bl": {
+    "statut": "aucun_match",
+    "matchs": 0,
+    "termines": 0
+   }
+  },
+  "maj": "2026-11-29T23:00:58Z"
  }
 }
