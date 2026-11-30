@@ -203,9 +203,9 @@
     "termines": 0
    },
    "sa": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 2,
-    "termines": 1
+    "termines": 2
    },
    "bl": {
     "statut": "aucun_match",
@@ -213,6 +213,6 @@
     "termines": 0
    }
   },
-  "maj": "2026-11-30T19:39:55Z"
+  "maj": "2026-11-30T21:50:11Z"
  }
 }
