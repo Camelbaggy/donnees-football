@@ -1910,12 +1910,12 @@
   "maj": "2026-11-29T22:40:40Z"
  },
  "2026-11-30": {
-  "statut": "partiel",
+  "statut": "complet",
   "ligues": {
    "por": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 2,
-    "termines": 0
+    "termines": 2
    },
    "ned": {
     "statut": "aucun_match",
@@ -1948,6 +1948,6 @@
     "termines": 1
    }
   },
-  "maj": "2026-11-30T20:08:55Z"
+  "maj": "2026-11-30T22:21:46Z"
  }
 }
