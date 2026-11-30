@@ -1928,9 +1928,9 @@
     "termines": 0
    },
    "tur": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 2,
-    "termines": 1
+    "termines": 2
    },
    "aut": {
     "statut": "aucun_match",
@@ -1943,11 +1943,11 @@
     "termines": 0
    },
    "nor": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 1,
-    "termines": 0
+    "termines": 1
    }
   },
-  "maj": "2026-11-30T18:08:22Z"
+  "maj": "2026-11-30T20:08:55Z"
  }
 }
