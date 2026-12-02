@@ -272,7 +272,7 @@
    "liga": {
     "statut": "partiel",
     "matchs": 2,
-    "termines": 0
+    "termines": 1
    },
    "sa": {
     "statut": "aucun_match",
@@ -285,6 +285,6 @@
     "termines": 0
    }
   },
-  "maj": "2026-12-01T23:04:25Z"
+  "maj": "2026-12-02T20:12:18Z"
  }
 }
