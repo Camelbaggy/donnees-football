@@ -1,35 +1,4 @@
 {
- "2026-10-03": {
-  "statut": "aucun_match",
-  "ligues": {
-   "nor": {
-    "statut": "aucun_match",
-    "matchs": 0,
-    "termines": 0
-   },
-   "por": {
-    "statut": "aucun_match",
-    "matchs": 0,
-    "termines": 0
-   },
-   "ned": {
-    "statut": "aucun_match",
-    "matchs": 0,
-    "termines": 0
-   },
-   "bel": {
-    "statut": "aucun_match",
-    "matchs": 0,
-    "termines": 0
-   },
-   "gre": {
-    "statut": "aucun_match",
-    "matchs": 0,
-    "termines": 0
-   }
-  },
-  "maj": "2026-11-26T06:42:53Z"
- },
  "2026-10-04": {
   "statut": "aucun_match",
   "ligues": {
@@ -2010,5 +1979,46 @@
    }
   },
   "maj": "2026-12-02T23:06:18Z"
+ },
+ "2026-12-04": {
+  "statut": "partiel",
+  "ligues": {
+   "por": {
+    "statut": "partiel",
+    "matchs": 1,
+    "termines": 0
+   },
+   "ned": {
+    "statut": "partiel",
+    "matchs": 1,
+    "termines": 0
+   },
+   "bel": {
+    "statut": "aucun_match",
+    "matchs": 0,
+    "termines": 0
+   },
+   "tur": {
+    "statut": "partiel",
+    "matchs": 1,
+    "termines": 0
+   },
+   "aut": {
+    "statut": "partiel",
+    "matchs": 1,
+    "termines": 0
+   },
+   "gre": {
+    "statut": "aucun_match",
+    "matchs": 0,
+    "termines": 0
+   },
+   "nor": {
+    "statut": "partiel",
+    "matchs": 1,
+    "termines": 0
+   }
+  },
+  "maj": "2026-12-03T23:04:36Z"
  }
 }
