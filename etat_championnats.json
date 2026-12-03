@@ -322,5 +322,41 @@
    }
   },
   "maj": "2026-12-03T22:13:21Z"
+ },
+ "2026-12-04": {
+  "statut": "partiel",
+  "ligues": {
+   "fl1": {
+    "statut": "partiel",
+    "matchs": 1,
+    "termines": 0
+   },
+   "fl2": {
+    "statut": "partiel",
+    "matchs": 6,
+    "termines": 0
+   },
+   "pl": {
+    "statut": "aucun_match",
+    "matchs": 0,
+    "termines": 0
+   },
+   "liga": {
+    "statut": "partiel",
+    "matchs": 1,
+    "termines": 0
+   },
+   "sa": {
+    "statut": "partiel",
+    "matchs": 1,
+    "termines": 0
+   },
+   "bl": {
+    "statut": "partiel",
+    "matchs": 1,
+    "termines": 0
+   }
+  },
+  "maj": "2026-12-03T23:01:35Z"
  }
 }
