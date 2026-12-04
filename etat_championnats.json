@@ -327,9 +327,9 @@
   "statut": "partiel",
   "ligues": {
    "fl1": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 1,
-    "termines": 0
+    "termines": 1
    },
    "fl2": {
     "statut": "complet",
@@ -347,9 +347,9 @@
     "termines": 0
    },
    "sa": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 1,
-    "termines": 0
+    "termines": 1
    },
    "bl": {
     "statut": "complet",
@@ -357,6 +357,6 @@
     "termines": 1
    }
   },
-  "maj": "2026-12-04T21:35:47Z"
+  "maj": "2026-12-04T21:56:23Z"
  }
 }
