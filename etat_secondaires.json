@@ -1989,5 +1989,46 @@
    }
   },
   "maj": "2026-12-04T22:27:32Z"
+ },
+ "2026-12-05": {
+  "statut": "partiel",
+  "ligues": {
+   "por": {
+    "statut": "partiel",
+    "matchs": 3,
+    "termines": 0
+   },
+   "ned": {
+    "statut": "partiel",
+    "matchs": 4,
+    "termines": 0
+   },
+   "bel": {
+    "statut": "aucun_match",
+    "matchs": 0,
+    "termines": 0
+   },
+   "tur": {
+    "statut": "partiel",
+    "matchs": 3,
+    "termines": 0
+   },
+   "aut": {
+    "statut": "partiel",
+    "matchs": 2,
+    "termines": 0
+   },
+   "gre": {
+    "statut": "aucun_match",
+    "matchs": 0,
+    "termines": 0
+   },
+   "nor": {
+    "statut": "partiel",
+    "matchs": 2,
+    "termines": 0
+   }
+  },
+  "maj": "2026-12-04T23:08:23Z"
  }
 }
