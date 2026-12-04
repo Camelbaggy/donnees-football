@@ -1983,11 +1983,11 @@
     "termines": 0
    },
    "nor": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 1,
-    "termines": 0
+    "termines": 1
    }
   },
-  "maj": "2026-12-04T19:05:46Z"
+  "maj": "2026-12-04T20:05:19Z"
  }
 }
