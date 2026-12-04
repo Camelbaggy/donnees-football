@@ -1950,12 +1950,12 @@
   "maj": "2026-12-02T23:06:18Z"
  },
  "2026-12-04": {
-  "statut": "partiel",
+  "statut": "complet",
   "ligues": {
    "por": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 1,
-    "termines": 0
+    "termines": 1
    },
    "ned": {
     "statut": "complet",
@@ -1988,6 +1988,6 @@
     "termines": 1
    }
   },
-  "maj": "2026-12-04T21:06:02Z"
+  "maj": "2026-12-04T22:27:32Z"
  }
 }
