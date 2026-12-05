@@ -375,12 +375,12 @@
    "pl": {
     "statut": "partiel",
     "matchs": 7,
-    "termines": 5
+    "termines": 6
    },
    "liga": {
     "statut": "partiel",
     "matchs": 4,
-    "termines": 2
+    "termines": 3
    },
    "sa": {
     "statut": "partiel",
@@ -388,11 +388,11 @@
     "termines": 2
    },
    "bl": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 6,
-    "termines": 5
+    "termines": 6
    }
   },
-  "maj": "2026-12-05T19:02:33Z"
+  "maj": "2026-12-05T19:33:21Z"
  }
 }
