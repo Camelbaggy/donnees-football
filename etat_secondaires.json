@@ -1980,7 +1980,7 @@
    "tur": {
     "statut": "partiel",
     "matchs": 3,
-    "termines": 1
+    "termines": 2
    },
    "aut": {
     "statut": "partiel",
@@ -1998,6 +1998,6 @@
     "termines": 0
    }
   },
-  "maj": "2026-12-05T12:37:57Z"
+  "maj": "2026-12-05T15:08:49Z"
  }
 }
