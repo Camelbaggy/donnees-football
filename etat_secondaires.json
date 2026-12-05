@@ -1968,9 +1968,9 @@
     "termines": 2
    },
    "ned": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 4,
-    "termines": 3
+    "termines": 4
    },
    "bel": {
     "statut": "aucun_match",
@@ -1998,6 +1998,6 @@
     "termines": 2
    }
   },
-  "maj": "2026-12-05T21:16:40Z"
+  "maj": "2026-12-05T22:07:45Z"
  }
 }
