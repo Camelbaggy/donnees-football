@@ -1965,12 +1965,12 @@
    "por": {
     "statut": "partiel",
     "matchs": 3,
-    "termines": 0
+    "termines": 1
    },
    "ned": {
     "statut": "partiel",
     "matchs": 4,
-    "termines": 0
+    "termines": 1
    },
    "bel": {
     "statut": "aucun_match",
@@ -1998,6 +1998,6 @@
     "termines": 1
    }
   },
-  "maj": "2026-12-05T17:11:17Z"
+  "maj": "2026-12-05T17:42:10Z"
  }
 }
