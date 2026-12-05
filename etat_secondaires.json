@@ -1983,9 +1983,9 @@
     "termines": 3
    },
    "aut": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 2,
-    "termines": 1
+    "termines": 2
    },
    "gre": {
     "statut": "aucun_match",
@@ -1998,6 +1998,6 @@
     "termines": 2
    }
   },
-  "maj": "2026-12-05T20:15:11Z"
+  "maj": "2026-12-05T20:36:01Z"
  }
 }
