@@ -409,9 +409,9 @@
     "termines": 0
    },
    "pl": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 3,
-    "termines": 2
+    "termines": 3
    },
    "liga": {
     "statut": "partiel",
@@ -424,11 +424,11 @@
     "termines": 2
    },
    "bl": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 2,
-    "termines": 1
+    "termines": 2
    }
   },
-  "maj": "2026-12-06T18:23:26Z"
+  "maj": "2026-12-06T18:44:18Z"
  }
 }
