@@ -1988,26 +1988,26 @@
     "termines": 0
    },
    "tur": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 4,
-    "termines": 3
+    "termines": 4
    },
    "aut": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 3,
-    "termines": 2
+    "termines": 3
    },
    "gre": {
     "statut": "partiel",
     "matchs": 5,
-    "termines": 3
+    "termines": 4
    },
    "nor": {
     "statut": "partiel",
     "matchs": 5,
-    "termines": 1
+    "termines": 4
    }
   },
-  "maj": "2026-12-06T17:32:46Z"
+  "maj": "2026-12-06T18:04:15Z"
  }
 }
