@@ -2000,7 +2000,7 @@
    "gre": {
     "statut": "partiel",
     "matchs": 5,
-    "termines": 1
+    "termines": 2
    },
    "nor": {
     "statut": "partiel",
@@ -2008,6 +2008,6 @@
     "termines": 1
    }
   },
-  "maj": "2026-12-06T16:00:19Z"
+  "maj": "2026-12-06T16:20:51Z"
  }
 }
