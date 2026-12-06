@@ -1975,7 +1975,7 @@
    "por": {
     "statut": "partiel",
     "matchs": 4,
-    "termines": 2
+    "termines": 3
    },
    "ned": {
     "statut": "complet",
@@ -2008,6 +2008,6 @@
     "termines": 4
    }
   },
-  "maj": "2026-12-06T19:35:37Z"
+  "maj": "2026-12-06T20:06:11Z"
  }
 }
