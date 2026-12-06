@@ -1980,7 +1980,7 @@
    "ned": {
     "statut": "partiel",
     "matchs": 4,
-    "termines": 0
+    "termines": 1
    },
    "bel": {
     "statut": "aucun_match",
@@ -2008,6 +2008,6 @@
     "termines": 0
    }
   },
-  "maj": "2026-12-06T12:38:47Z"
+  "maj": "2026-12-06T13:38:30Z"
  }
 }
