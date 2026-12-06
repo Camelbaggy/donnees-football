@@ -1998,9 +1998,9 @@
     "termines": 3
    },
    "gre": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 5,
-    "termines": 4
+    "termines": 5
    },
    "nor": {
     "statut": "partiel",
@@ -2008,6 +2008,6 @@
     "termines": 4
    }
   },
-  "maj": "2026-12-06T18:04:15Z"
+  "maj": "2026-12-06T19:35:37Z"
  }
 }
