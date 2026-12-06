@@ -1978,9 +1978,9 @@
     "termines": 0
    },
    "ned": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 3,
-    "termines": 1
+    "termines": 3
    },
    "bel": {
     "statut": "aucun_match",
@@ -1995,7 +1995,7 @@
    "aut": {
     "statut": "partiel",
     "matchs": 3,
-    "termines": 0
+    "termines": 2
    },
    "gre": {
     "statut": "partiel",
@@ -2008,6 +2008,6 @@
     "termines": 0
    }
   },
-  "maj": "2026-12-06T15:10:18Z"
+  "maj": "2026-12-06T15:40:20Z"
  }
 }
