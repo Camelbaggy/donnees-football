@@ -2003,11 +2003,11 @@
     "termines": 5
    },
    "nor": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 5,
-    "termines": 4
+    "termines": 5
    }
   },
-  "maj": "2026-12-06T20:06:11Z"
+  "maj": "2026-12-06T20:26:43Z"
  }
 }
