@@ -1975,7 +1975,7 @@
    "por": {
     "statut": "partiel",
     "matchs": 4,
-    "termines": 0
+    "termines": 2
    },
    "ned": {
     "statut": "complet",
@@ -2000,7 +2000,7 @@
    "gre": {
     "statut": "partiel",
     "matchs": 5,
-    "termines": 2
+    "termines": 3
    },
    "nor": {
     "statut": "partiel",
@@ -2008,6 +2008,6 @@
     "termines": 1
    }
   },
-  "maj": "2026-12-06T16:20:51Z"
+  "maj": "2026-12-06T17:32:46Z"
  }
 }
