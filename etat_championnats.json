@@ -440,9 +440,9 @@
     "termines": 0
    },
    "fl2": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 1,
-    "termines": 0
+    "termines": 1
    },
    "pl": {
     "statut": "aucun_match",
@@ -455,9 +455,9 @@
     "termines": 0
    },
    "sa": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 2,
-    "termines": 1
+    "termines": 2
    },
    "bl": {
     "statut": "aucun_match",
@@ -465,6 +465,6 @@
     "termines": 0
    }
   },
-  "maj": "2026-12-07T19:38:33Z"
+  "maj": "2026-12-07T21:49:55Z"
  }
 }
