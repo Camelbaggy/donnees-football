@@ -432,7 +432,7 @@
   "maj": "2026-12-06T22:08:15Z"
  },
  "2026-12-07": {
-  "statut": "partiel",
+  "statut": "complet",
   "ligues": {
    "fl1": {
     "statut": "aucun_match",
@@ -450,9 +450,9 @@
     "termines": 0
    },
    "liga": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 1,
-    "termines": 0
+    "termines": 1
    },
    "sa": {
     "statut": "complet",
@@ -465,6 +465,6 @@
     "termines": 0
    }
   },
-  "maj": "2026-12-07T21:49:55Z"
+  "maj": "2026-12-07T22:10:05Z"
  }
 }
