@@ -1,0 +1,18 @@
+{
+ "2026-12-09": {
+  "statut": "partiel",
+  "matchs": 1,
+  "termines": 0,
+  "comps": {
+   "ci": {
+    "edition": 2026,
+    "statut": "partiel",
+    "matchs": 1,
+    "termines": 0,
+    "france": false,
+    "phase_finale": false
+   }
+  },
+  "maj": "2026-12-08T23:05:26Z"
+ }
+}
