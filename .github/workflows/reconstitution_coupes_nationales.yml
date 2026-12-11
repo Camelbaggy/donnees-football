@@ -1,0 +1,67 @@
+name: Reconstitution des coupes nationales
+
+# Rejoue les jours passés sans fichier publié (coupes_nationales.py --reconstituer du dépôt de code) : Coupe de France de la saison en cours
+# (7e et 8e tours 2026-27...) et Trophée des champions depuis le 1er août 2025 (édition 2025 jouée le 8 janvier 2026, édition 2026 le 16 août 2026).
+# Même collecte que le jour même, `reconstituee: true` ; jamais etat_coupes_nationales.json ni notification. Reprenable (un jour écrit n'est plus
+# demandé), budget de 40 min, publication à la fin, puis se relance tant qu'il reste des jours ET que le passage a progressé. Même groupe que la
+# collecte du jour (index partagés).
+on:
+  workflow_dispatch:
+    inputs:
+      coupes:
+        description: 'Coupes (cdf,tdc)'
+        required: false
+        default: 'cdf,tdc'
+        type: string
+      du:
+        description: 'Début du balayage (AAAA-MM-JJ ; vide = début de saison / 2025-08-01 pour le Trophée)'
+        required: false
+        type: string
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: coupes-nationales
+  cancel-in-progress: false
+
+jobs:
+  reconstituer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 58
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: Camelbaggy/coupes-europe
+          ref: main
+          path: code
+          sparse-checkout: |
+            *.py
+            /*.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Reconstitution
+        id: rec
+        env:
+          PYTHONUNBUFFERED: "1"
+          COUPES: ${{ inputs.coupes }}
+          DU: ${{ inputs.du }}
+        run: |
+          OPTS="--donnees $GITHUB_WORKSPACE --coupes ${COUPES:-cdf,tdc} --budget-min 40"
+          if [ -n "$DU" ]; then OPTS="$OPTS --du $DU"; fi
+          cd code && python coupes_nationales.py --reconstituer $OPTS
+      - name: Publication
+        if: ${{ !cancelled() }}
+        run: |
+          .github/scripts/publier.sh "chore: coupes nationales (reconstitution)"
+      - name: Relance tant qu'il reste des jours (et que ce passage a progressé)
+        if: success() && steps.rec.outputs.restants != '' && steps.rec.outputs.restants != '0' && steps.rec.outputs.traites != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COUPES: ${{ inputs.coupes }}
+          DU: ${{ inputs.du }}
+        run: gh workflow run reconstitution_coupes_nationales.yml --repo "$GITHUB_REPOSITORY" --ref main -f "coupes=${COUPES:-cdf,tdc}" ${DU:+-f "du=$DU"}

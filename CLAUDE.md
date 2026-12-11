@@ -1,14 +1,14 @@
 # CLAUDE.md
 
-Dépôt de **données** : `championnats/` (championnats nationaux du dashboard Coupes d'Europe) et `internationales/` (Coupe du monde,
-Euro, Ligue des nations, Coupe du monde des clubs, Coupe intercontinentale), servi par GitHub Pages.
+Dépôt de **données** : `championnats/` (championnats nationaux du dashboard Coupes d'Europe), `internationales/` (Coupe du monde,
+Euro, Ligue des nations, Coupe du monde des clubs, Coupe intercontinentale) et `coupes/` (Coupe de France, Trophée des champions), servi par GitHub Pages.
 Tout est en français (logs, messages de commit).
 
 - Il ne contient que des fichiers JSON générés par les workflows. Le code (`ligues.py`, `journees_wiki.py`,
   `run_ligues.py`, `run_internationales.py`), la page et toute la documentation (`CLAUDE.md`, `docs/etude_championnats.md`) sont dans
   Camelbaggy/coupes-europe : y modifier le code, pas ici. Les workflows d'ici prennent le code de `main` (entrée `ref`
   pour essayer une branche) : fusionner là-bas avant de relancer ici.
-- **Ne jamais modifier `championnats/` ni `internationales/` à la main** (ni committer de données générées en local) : les workflows sont seuls
+- **Ne jamais modifier `championnats/`, `internationales/` ni `coupes/` à la main** (ni committer de données générées en local) : les workflows sont seuls
   auteurs. Seuls `.github/` et README / CLAUDE.md se modifient ici.
 - `collecte_championnats.yml` (dispatch : `date` ou `du` + `au`, `ligues`, `ref`) : `run_ligues.py`, puis
   `.github/scripts/publier.sh` (push robuste, rebase `-X theirs`).
@@ -29,3 +29,8 @@ Tout est en français (logs, messages de commit).
   palmarès calculés, `index.json`, `etat.json`). Premier remplissage : `gh workflow run historique_internationales.yml --ref main` (un passage suffit, ~1 min). Ni état ni alerte.
 - `internationales/fiches/` : `collecte_internationales.yml` et `reconstitution_internationales.yml` exécutent `fiches_internationales.py` après la collecte
   (étape « Fiches (jamais bloquant) », 12 min au plus) : `fiches/selections/`, `fiches/clubs/`, `fiches/joueurs/`, `fiches/cache/`. Fichiers générés seulement.
+- `collecte_coupes_nationales.yml` (dispatch : `date` facultative, `coupes`, `ref` ; groupe `coupes-nationales`, timeout 50 min) : UN jour de la Coupe de France (dès le 7e tour, ESPN) et du Trophée des champions
+  (`coupes_nationales.py --etat`) -> `coupes/<cle>/<édition>/` (jour, `index.json`, `programme.json`), `coupes/index.json`, `coupes/clubs_pro.json`, puis `publier.sh` (ajoute aussi `etat_coupes_nationales.json`).
+  Lancé par la veille (`battement.yml` / `veille_secours.yml` -> `veille_ligues.py`, famille « coupes nationales » : premier relevé du jour dès 9 h UTC même sans match, puis dès qu'un match est terminé depuis 2 h) ;
+  pas d'alerte ntfy d'échec. `etat_coupes_nationales.json` (racine) est lu par la veille et par la notification commune (Trophée toujours, Coupe de France dès les 32es ou si un club de L1 / L2 joue).
+- `reconstitution_coupes_nationales.yml` (dispatch : `coupes`, `du` ; auto-relance, groupe `coupes-nationales`) : jours passés sans fichier (`coupes_nationales.py --reconstituer`), jamais d'état ni de notification.

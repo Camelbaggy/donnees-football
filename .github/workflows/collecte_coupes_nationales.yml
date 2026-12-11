@@ -1,0 +1,65 @@
+name: Coupes nationales (collecte d'un jour)
+
+# Coupe de France (à partir du 7e tour, ce qu'ESPN publie) et Trophée des champions (décision du propriétaire du 11/12/2026) : collecte d'UN jour
+# (heure de Paris) par coupes_nationales.py (code de Camelbaggy/coupes-europe, branche `ref`), qui écrit coupes/<clé>/<édition>/, le programme des
+# matchs à venir (une fois par jour) et etat_coupes_nationales.json. Lancé par la veille (battement.yml / veille_secours.yml, veille_ligues.py,
+# famille « coupes nationales ») : premier relevé du jour (>= 9 h UTC, même sans match : il rafraîchit le programme) puis dès qu'un match est
+# terminé depuis 2 h. Aucune alerte ntfy d'échec : la veille relance tant que des matchs terminés ne sont pas collectés. Même groupe que la
+# reconstitution (dossiers et index partagés). etat_coupes_nationales.json est lu par la notification commune du jour (notification_jour.py).
+on:
+  workflow_dispatch:
+    inputs:
+      date:
+        description: 'Jour (AAAA-MM-JJ, heure de Paris ; vide = aujourd''hui UTC)'
+        required: false
+        type: string
+      coupes:
+        description: 'Coupes (cdf,tdc)'
+        required: false
+        default: 'cdf,tdc'
+        type: string
+      ref:
+        description: 'Branche du code (coupes-europe) à utiliser'
+        required: false
+        default: 'main'
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: coupes-nationales
+  cancel-in-progress: false
+
+jobs:
+  collecte:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: Camelbaggy/coupes-europe
+          ref: ${{ inputs.ref || 'main' }}
+          path: code
+          sparse-checkout: |
+            *.py
+            /*.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Collecte
+        env:
+          PYTHONUNBUFFERED: "1"
+          JOUR: ${{ inputs.date }}
+          COUPES: ${{ inputs.coupes }}
+        run: |
+          OPTS="--donnees $GITHUB_WORKSPACE --coupes ${COUPES:-cdf,tdc} --etat"
+          if [ -n "$JOUR" ]; then OPTS="$OPTS --date $JOUR"; fi
+          cd code && python coupes_nationales.py $OPTS
+      - name: Publication
+        env:
+          JOUR: ${{ inputs.date }}
+        run: |
+          .github/scripts/publier.sh "chore: coupes nationales ${JOUR:-du jour} (collecte)"
