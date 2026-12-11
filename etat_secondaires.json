@@ -1,35 +1,4 @@
 {
- "2026-10-11": {
-  "statut": "complet",
-  "ligues": {
-   "nor": {
-    "statut": "complet",
-    "matchs": 4,
-    "termines": 4
-   },
-   "por": {
-    "statut": "complet",
-    "matchs": 3,
-    "termines": 3
-   },
-   "ned": {
-    "statut": "complet",
-    "matchs": 4,
-    "termines": 4
-   },
-   "bel": {
-    "statut": "complet",
-    "matchs": 4,
-    "termines": 4
-   },
-   "gre": {
-    "statut": "complet",
-    "matchs": 4,
-    "termines": 4
-   }
-  },
-  "maj": "2026-11-26T06:42:58Z"
- },
  "2026-10-12": {
   "statut": "complet",
   "ligues": {
@@ -2069,9 +2038,9 @@
     "termines": 0
    },
    "tur": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 1,
-    "termines": 0
+    "termines": 1
    },
    "aut": {
     "statut": "partiel",
@@ -2089,6 +2058,6 @@
     "termines": 0
    }
   },
-  "maj": "2026-12-10T23:10:47Z"
+  "maj": "2026-12-11T19:08:30Z"
  }
 }
