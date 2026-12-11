@@ -584,9 +584,9 @@
     "termines": 0
    },
    "fl2": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 5,
-    "termines": 0
+    "termines": 5
    },
    "pl": {
     "statut": "aucun_match",
@@ -609,6 +609,6 @@
     "termines": 0
    }
   },
-  "maj": "2026-12-10T23:10:11Z"
+  "maj": "2026-12-11T21:10:59Z"
  }
 }
