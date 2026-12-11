@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Publie championnats/, internationales/, etat_championnats.json, etat_secondaires.json et etat_internationales.json (fichiers générés) sur main, push robuste (5 essais, rebase -X theirs : nos fichiers l'emportent).
+# Publie championnats/, internationales/, coupes/, etat_championnats.json, etat_coupes_nationales.json, etat_secondaires.json et etat_internationales.json (fichiers générés) sur main, push robuste (5 essais, rebase -X theirs : nos fichiers l'emportent).
 # Usage : publier.sh "message de commit"
 set -u
 msg=${1:-"chore: championnats (mise à jour automatique)"}
@@ -7,11 +7,13 @@ git config user.name "github-actions[bot]"
 git config user.email "github-actions[bot]@users.noreply.github.com"
 [ -d championnats ] && git add championnats
 [ -d internationales ] && git add internationales
+[ -d coupes ] && git add coupes
 [ -f etat_championnats.json ] && git add etat_championnats.json
 [ -f etat_secondaires.json ] && git add etat_secondaires.json
 [ -f etat_internationales.json ] && git add etat_internationales.json
+[ -f etat_coupes_nationales.json ] && git add etat_coupes_nationales.json
 if git diff --staged --quiet; then
-  echo "Aucune modification de championnats/, internationales/ ni des fichiers d'état à publier."
+  echo "Aucune modification de championnats/, internationales/, coupes/ ni des fichiers d'état à publier."
   exit 0
 fi
 git commit -q -m "$msg"
