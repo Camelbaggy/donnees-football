@@ -2043,9 +2043,9 @@
     "termines": 2
    },
    "bel": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 4,
-    "termines": 2
+    "termines": 4
    },
    "tur": {
     "statut": "complet",
@@ -2068,6 +2068,6 @@
     "termines": 0
    }
   },
-  "maj": "2026-12-12T20:36:33Z"
+  "maj": "2026-12-12T21:48:28Z"
  }
 }
