@@ -620,9 +620,9 @@
     "termines": 1
    },
    "fl2": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 3,
-    "termines": 2
+    "termines": 3
    },
    "pl": {
     "statut": "complet",
@@ -645,6 +645,6 @@
     "termines": 5
    }
   },
-  "maj": "2026-12-12T19:54:24Z"
+  "maj": "2026-12-12T21:06:57Z"
  }
 }
