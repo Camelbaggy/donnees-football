@@ -1,4 +1,20 @@
 {
+ "2026-11-17": {
+  "statut": "complet",
+  "matchs": 8,
+  "termines": 8,
+  "comps": {
+   "ldn": {
+    "edition": 2027,
+    "statut": "complet",
+    "matchs": 8,
+    "termines": 8,
+    "france": false,
+    "phase_finale": false
+   }
+  },
+  "maj": "2026-12-12T04:46:38Z"
+ },
  "2026-12-09": {
   "statut": "complet",
   "matchs": 1,
