@@ -2048,14 +2048,14 @@
     "termines": 1
    },
    "tur": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 3,
-    "termines": 2
+    "termines": 3
    },
    "aut": {
     "statut": "partiel",
     "matchs": 2,
-    "termines": 0
+    "termines": 1
    },
    "gre": {
     "statut": "partiel",
@@ -2068,6 +2068,6 @@
     "termines": 0
    }
   },
-  "maj": "2026-12-12T17:41:18Z"
+  "maj": "2026-12-12T18:02:07Z"
  }
 }
