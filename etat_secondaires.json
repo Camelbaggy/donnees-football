@@ -2035,12 +2035,12 @@
    "por": {
     "statut": "partiel",
     "matchs": 3,
-    "termines": 0
+    "termines": 1
    },
    "ned": {
     "statut": "partiel",
     "matchs": 3,
-    "termines": 0
+    "termines": 1
    },
    "bel": {
     "statut": "partiel",
@@ -2060,7 +2060,7 @@
    "gre": {
     "statut": "partiel",
     "matchs": 3,
-    "termines": 1
+    "termines": 2
    },
    "nor": {
     "statut": "aucun_match",
@@ -2068,6 +2068,6 @@
     "termines": 0
    }
   },
-  "maj": "2026-12-12T17:11:12Z"
+  "maj": "2026-12-12T17:41:18Z"
  }
 }
