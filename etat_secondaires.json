@@ -2058,9 +2058,9 @@
     "termines": 1
    },
    "gre": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 3,
-    "termines": 2
+    "termines": 3
    },
    "nor": {
     "statut": "aucun_match",
@@ -2068,6 +2068,6 @@
     "termines": 0
    }
   },
-  "maj": "2026-12-12T18:02:07Z"
+  "maj": "2026-12-12T18:32:35Z"
  }
 }
