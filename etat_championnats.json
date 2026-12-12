@@ -622,7 +622,7 @@
    "fl2": {
     "statut": "partiel",
     "matchs": 3,
-    "termines": 0
+    "termines": 2
    },
    "pl": {
     "statut": "partiel",
@@ -632,7 +632,7 @@
    "liga": {
     "statut": "partiel",
     "matchs": 4,
-    "termines": 0
+    "termines": 1
    },
    "sa": {
     "statut": "partiel",
@@ -645,6 +645,6 @@
     "termines": 0
    }
   },
-  "maj": "2026-12-12T10:33:11Z"
+  "maj": "2026-12-12T15:07:46Z"
  }
 }
