@@ -1,0 +1,56 @@
+name: Photos joueurs complémentaires
+
+# Complète les portraits manquants des joueurs via les accords écrits
+# (LFP, Premier League, LaLiga, Lega Serie A, Transfermarkt / salimt, FotMob + pont CC0 Reep v1)
+# et publie championnats/photos/ et championnats/transfermarkt/ sur main.
+on:
+  schedule:
+    - cron: '15 7 * * 1'
+  workflow_dispatch:
+    inputs:
+      forcer:
+        description: 'Forcer la mise à jour (ignorer le délai de 24 h)'
+        required: false
+        default: false
+        type: boolean
+      ref:
+        description: 'Branche du code (coupes-europe)'
+        required: false
+        default: 'main'
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: championnats
+  cancel-in-progress: false
+
+jobs:
+  photos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/checkout@v4
+        with:
+          repository: Camelbaggy/coupes-europe
+          ref: ${{ inputs.ref || 'main' }}
+          path: code
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Photos complémentaires
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: |
+          FORCER=""
+          if [ "${{ inputs.forcer }}" = "true" ]; then FORCER="--forcer"; fi
+          python code/transfermarkt.py --donnees . --coupes code ${FORCER}
+          python code/photos_joueurs.py --donnees . --coupes code --budget-min 15 ${FORCER}
+
+      - name: Publication
+        run: bash .github/scripts/publier.sh "chore: photos joueurs complémentaires (mise à jour automatique)"
