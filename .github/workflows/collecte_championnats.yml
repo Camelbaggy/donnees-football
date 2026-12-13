@@ -72,8 +72,13 @@ jobs:
         env:
           PYTHONUNBUFFERED: "1"
           LIGUES: ${{ inputs.ligues }}
+          TRANSFERMARKT_BASE: ${{ vars.TRANSFERMARKT_BASE }}
+          TRANSFERMARKT_SOURCE: ${{ vars.TRANSFERMARKT_SOURCE }}
         run: |
-          cd code && python fiches_ligues.py --donnees "$GITHUB_WORKSPACE" --ligues "${LIGUES:-fl1,fl2,pl,liga,sa,bl}" || echo "::warning::fiches non mises à jour"
+          cd code
+          OPTS_COUPES=""
+          grep -q -- '--coupes' fiches_ligues.py && OPTS_COUPES="--coupes $GITHUB_WORKSPACE/code"
+          python fiches_ligues.py --donnees "$GITHUB_WORKSPACE" $OPTS_COUPES --ligues "${LIGUES:-fl1,fl2,pl,liga,sa,bl}" || echo "::warning::fiches non mises à jour"
       - name: Publication
         env:
           JOURS: ${{ inputs.date }}${{ inputs.du }}${{ inputs.au && ' -> ' || '' }}${{ inputs.au }}
