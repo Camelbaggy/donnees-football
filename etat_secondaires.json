@@ -2050,7 +2050,7 @@
    "ned": {
     "statut": "partiel",
     "matchs": 5,
-    "termines": 1
+    "termines": 3
    },
    "bel": {
     "statut": "partiel",
@@ -2065,7 +2065,7 @@
    "aut": {
     "statut": "partiel",
     "matchs": 3,
-    "termines": 0
+    "termines": 2
    },
    "gre": {
     "statut": "partiel",
@@ -2078,6 +2078,6 @@
     "termines": 0
    }
   },
-  "maj": "2026-12-13T15:05:38Z"
+  "maj": "2026-12-13T15:37:24Z"
  }
 }
