@@ -1,0 +1,105 @@
+name: Enrichissement des matchs (notes, momentum, mi-temps, xG)
+
+# Complète la Ligue 2 (prioritaire) et les compétitions sans notes internes, momentum interne,
+# stats par mi-temps et/ou xG depuis FotMob (SSR + CDN ltc), LFP et 365Scores (accords écrits).
+# Les notes des joueurs et le momentum restent calculés à 100 % en interne (`ratings.py`, `uefa.py`).
+on:
+  schedule:
+    - cron: '45 5 * * 2'
+  workflow_dispatch:
+    inputs:
+      famille:
+        description: 'Famille (tous | championnats | coupes | internationales)'
+        required: false
+        default: 'tous'
+        type: string
+      cibles:
+        description: 'Compétitions séparées par des virgules (ex. fl2 ou vide = toutes)'
+        required: false
+        default: ''
+        type: string
+      budget_min:
+        description: 'Budget par passage (minutes)'
+        required: false
+        default: '25'
+        type: string
+      forcer:
+        description: 'Ignorer le cache des essais (true / false)'
+        required: false
+        default: 'false'
+        type: string
+      ref:
+        description: 'Branche du code (coupes-europe)'
+        required: false
+        default: 'main'
+        type: string
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: enrichissement
+  cancel-in-progress: false
+
+jobs:
+  enrichir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/checkout@v4
+        with:
+          repository: Camelbaggy/coupes-europe
+          ref: ${{ inputs.ref || 'main' }}
+          path: code
+          sparse-checkout: |
+            *.py
+            /*.json
+            clubs/*.json
+            soirees/*.json
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Enrichissement des matchs
+        id: enr
+        env:
+          PYTHONUNBUFFERED: "1"
+          FAMILLE: ${{ inputs.famille || 'tous' }}
+          CIBLES: ${{ inputs.cibles }}
+          BUDGET: ${{ inputs.budget_min || '25' }}
+          FORCER: ${{ inputs.forcer || 'false' }}
+        run: |
+          args=(--donnees "$GITHUB_WORKSPACE" --famille "$FAMILLE" --budget-min "$BUDGET")
+          [ -n "$CIBLES" ] && args+=(--cibles "$CIBLES")
+          [ "$FORCER" = "true" ] && args+=(--forcer)
+          cd code && python enrichir_matchs.py "${args[@]}"
+
+      - name: Mise à jour des fiches de clubs et index joueurs
+        if: success() && steps.enr.outputs.championnats_modifies == 'true'
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: |
+          cd code && python fiches_ligues.py --donnees "$GITHUB_WORKSPACE" --coupes "$GITHUB_WORKSPACE/code" --sans-encyclo --budget-historique 0 --budget-joueurs 0
+
+      - name: Publication
+        if: ${{ !cancelled() }}
+        run: |
+          .github/scripts/publier.sh "chore: enrichissement matchs (notes, momentum, xG)"
+
+      - name: Relance tant qu'il reste des matchs (et que ce passage a progressé)
+        if: success() && steps.enr.outputs.restants != '' && steps.enr.outputs.restants != '0' && steps.enr.outputs.traites != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FAMILLE: ${{ inputs.famille || 'tous' }}
+          CIBLES: ${{ inputs.cibles }}
+          BUDGET: ${{ inputs.budget_min || '25' }}
+          REF: ${{ inputs.ref || 'main' }}
+        run: |
+          args=(-f "famille=$FAMILLE" -f "budget_min=$BUDGET" -f "ref=$REF")
+          [ -n "$CIBLES" ] && args+=(-f "cibles=$CIBLES")
+          gh workflow run enrichir_matchs.yml --repo "$GITHUB_REPOSITORY" --ref main "${args[@]}"
