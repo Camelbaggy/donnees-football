@@ -36,6 +36,8 @@ jobs:
           sparse-checkout: |
             *.py
             alias_equipes_wiki.json
+            clubs/*.json
+            soirees/*.json
           sparse-checkout-cone-mode: false
       - uses: actions/setup-python@v5
         with:
@@ -50,8 +52,13 @@ jobs:
         if: ${{ !cancelled() }}
         env:
           PYTHONUNBUFFERED: "1"
+          TRANSFERMARKT_BASE: ${{ vars.TRANSFERMARKT_BASE }}
+          TRANSFERMARKT_SOURCE: ${{ vars.TRANSFERMARKT_SOURCE }}
         run: |
-          cd code && python fiches_ligues.py --donnees "$GITHUB_WORKSPACE" --budget-historique 2 --budget-joueurs 0.5 || echo "::warning::fiches non mises à jour"
+          cd code
+          OPTS_COUPES=""
+          grep -q -- '--coupes' fiches_ligues.py && OPTS_COUPES="--coupes $GITHUB_WORKSPACE/code"
+          python fiches_ligues.py --donnees "$GITHUB_WORKSPACE" $OPTS_COUPES --budget-historique 2 --budget-joueurs 0.5 || echo "::warning::fiches non mises à jour"
       - name: Publication
         if: ${{ !cancelled() }}
         run: |

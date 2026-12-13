@@ -1,12 +1,12 @@
 name: Historique des compétitions internationales
 
 # Résultats de TOUTES les éditions (Coupe du monde depuis 1930, Euro depuis 1960 éliminatoires compris, Ligue des nations, Coupe du monde des
-# clubs, Coupe intercontinentale), palmarès et bilans par sélection / club CALCULÉS (histoire_internationale.py du dépôt de code ;
-# décision du propriétaire du 26/11/2026 : résultats seuls pour l'historique) -> internationales/historique/ (<comp>.json, equipes/<code>.json,
-# index.json, etat.json). Reprenable : une édition finie et écrite n'est plus relue ; les éditions en cours (Ligue des nations 2026-27, Coupe
-# intercontinentale 2026, éliminatoires publiés d'avance) le sont à chaque passage. Cron hebdomadaire (lundi 6 h 23 UTC) pour les éditions en
-# cours et les nouvelles éditions ; dispatch pour le premier remplissage. Même groupe que la collecte et la reconstitution des compétitions
-# internationales (dossiers disjoints, mais un seul passage à la fois). Aucun état de notification, aucune alerte.
+# clubs, Coupe intercontinentale), classements de groupes historiques (`groupes_classements`), palmarès et bilans par sélection / club CALCULÉS
+# (histoire_internationale.py du dépôt de code ; mode `derives` hors ligne pour recalculer les classements de groupes, equipes/ et index.json)
+# -> internationales/historique/ (<comp>.json, equipes/<code>.json, index.json, etat.json). Reprenable : une édition finie et écrite n'est plus relue ;
+# les éditions en cours (Ligue des nations 2026-27, Coupe intercontinentale 2026, éliminatoires publiés d'avance) le sont à chaque passage. Cron hebdomadaire
+# (lundi 6 h 23 UTC) pour les éditions en cours et les nouvelles éditions ; dispatch pour le premier remplissage ou `--derives`. Même groupe que la
+# collecte et la reconstitution des compétitions internationales (dossiers disjoints, mais un seul passage à la fois). Aucun état de notification, aucune alerte.
 on:
   schedule:
     - cron: '23 6 * * 1'
@@ -19,6 +19,11 @@ on:
         type: string
       relire:
         description: 'Relire aussi les éditions déjà écrites et finies (true / false)'
+        required: false
+        default: 'false'
+        type: string
+      derives:
+        description: 'Ne recalculer que les dérivés hors ligne : classements de groupes, equipes/, index.json (true / false)'
         required: false
         default: 'false'
         type: string
@@ -60,11 +65,16 @@ jobs:
           PYTHONUNBUFFERED: "1"
           COMPS: ${{ inputs.comps }}
           RELIRE: ${{ inputs.relire }}
+          DERIVES: ${{ inputs.derives }}
         run: |
-          args=()
-          [ -n "$COMPS" ] && args+=(--comps "$COMPS")
-          [ "$RELIRE" = "true" ] && args+=(--relire)
-          cd code && python histoire_internationale.py --donnees "$GITHUB_WORKSPACE" --budget-min 45 "${args[@]}"
+          if [ "$DERIVES" = "true" ]; then
+            cd code && python histoire_internationale.py --donnees "$GITHUB_WORKSPACE" --derives
+          else
+            args=()
+            [ -n "$COMPS" ] && args+=(--comps "$COMPS")
+            [ "$RELIRE" = "true" ] && args+=(--relire)
+            cd code && python histoire_internationale.py --donnees "$GITHUB_WORKSPACE" --budget-min 45 "${args[@]}"
+          fi
       - name: Publication
         if: ${{ !cancelled() }}
         run: |
