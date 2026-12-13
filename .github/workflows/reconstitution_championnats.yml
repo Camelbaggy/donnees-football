@@ -9,9 +9,14 @@ on:
   workflow_dispatch:
     inputs:
       ligues:
-        description: 'Championnats (fl1,fl2,pl,liga,sa,bl)'
+        description: 'Championnats à reconstituer (ex. fl1,fl2,pl,liga,sa,bl ou por,ned,… ; 39 disponibles)'
         required: false
         default: 'fl1,fl2,pl,liga,sa,bl'
+        type: string
+      ref:
+        description: 'Branche du code (coupes-europe) à utiliser'
+        required: false
+        default: 'main'
         type: string
 
 permissions:
@@ -25,13 +30,13 @@ concurrency:
 jobs:
   reconstituer:
     runs-on: ubuntu-latest
-    timeout-minutes: 58
+    timeout-minutes: 65
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
         with:
           repository: Camelbaggy/coupes-europe
-          ref: main
+          ref: ${{ inputs.ref || 'main' }}
           path: code
           sparse-checkout: |
             *.py
@@ -52,13 +57,14 @@ jobs:
         if: ${{ !cancelled() }}
         env:
           PYTHONUNBUFFERED: "1"
+          LIGUES: ${{ inputs.ligues }}
           TRANSFERMARKT_BASE: ${{ vars.TRANSFERMARKT_BASE }}
           TRANSFERMARKT_SOURCE: ${{ vars.TRANSFERMARKT_SOURCE }}
         run: |
           cd code
           OPTS_COUPES=""
           grep -q -- '--coupes' fiches_ligues.py && OPTS_COUPES="--coupes $GITHUB_WORKSPACE/code"
-          python fiches_ligues.py --donnees "$GITHUB_WORKSPACE" $OPTS_COUPES --budget-historique 2 --budget-joueurs 0.5 || echo "::warning::fiches non mises à jour"
+          python fiches_ligues.py --donnees "$GITHUB_WORKSPACE" $OPTS_COUPES --ligues "${LIGUES:-fl1,fl2,pl,liga,sa,bl}" --budget-historique 2 --budget-joueurs 0.5 || echo "::warning::fiches non mises à jour"
       - name: Publication
         if: ${{ !cancelled() }}
         run: |
@@ -68,4 +74,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           LIGUES: ${{ inputs.ligues }}
-        run: gh workflow run reconstitution_championnats.yml --repo "$GITHUB_REPOSITORY" --ref main -f "ligues=${LIGUES:-fl1,fl2,pl,liga,sa,bl}"
+          REF: ${{ inputs.ref }}
+        run: gh workflow run reconstitution_championnats.yml --repo "$GITHUB_REPOSITORY" --ref main -f "ligues=${LIGUES:-fl1,fl2,pl,liga,sa,bl}" -f "ref=${REF:-main}"

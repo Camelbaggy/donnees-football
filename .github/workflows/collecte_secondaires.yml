@@ -1,6 +1,6 @@
 name: Championnats secondaires (collecte d'un jour ou d'une plage)
 
-# Championnats SECONDAIRES (décision du 26/11/2026 : Portugal, Pays-Bas, Belgique, Turquie, Autriche, Grèce, Norvège) : même collecte que
+# Championnats SECONDAIRES (Portugal, Pays-Bas, Belgique, Turquie, Autriche, Grèce, Norvège + D2 européennes : Championship, 2. Bundesliga, Serie B, LaLiga 2) : même collecte que
 # collecte_championnats.yml (code de Camelbaggy/coupes-europe, run_ligues.py), lancée par la même veille (famille « secondaires »), mais
 # état séparé (etat_secondaires.json), AUCUNE alerte d'échec et aucune notification (ces championnats ne sont jamais notifiés).
 on:
@@ -19,9 +19,9 @@ on:
         required: false
         type: string
       ligues:
-        description: 'Championnats (por,ned,bel,tur,aut,gre,nor)'
+        description: 'Championnats (por,ned,bel,tur,aut,gre,nor,eng2,bl2,sb,ll2)'
         required: false
-        default: 'por,ned,bel,tur,aut,gre,nor'
+        default: 'por,ned,bel,tur,aut,gre,nor,eng2,bl2,sb,ll2'
         type: string
       ref:
         description: 'Branche du code (coupes-europe)'
@@ -61,7 +61,7 @@ jobs:
           AU: ${{ inputs.au }}
           LIGUES: ${{ inputs.ligues }}
         run: |
-          OPTS="--donnees $GITHUB_WORKSPACE --ligues ${LIGUES:-por,ned,bel,tur,aut,gre,nor}"
+          OPTS="--donnees $GITHUB_WORKSPACE --ligues ${LIGUES:-por,ned,bel,tur,aut,gre,nor,eng2,bl2,sb,ll2}"
           if [ -n "$DU" ]; then OPTS="$OPTS --du $DU --au ${AU:-$DU}"; elif [ -n "$JOUR" ]; then OPTS="$OPTS --date $JOUR"; fi
           cd code && python run_ligues.py $OPTS --etat
 
@@ -76,7 +76,7 @@ jobs:
           cd code
           OPTS_COUPES=""
           grep -q -- '--coupes' fiches_ligues.py && OPTS_COUPES="--coupes $GITHUB_WORKSPACE/code"
-          python fiches_ligues.py --donnees "$GITHUB_WORKSPACE" $OPTS_COUPES --ligues "${LIGUES:-por,ned,bel,tur,aut,gre,nor}" || echo "::warning::fiches non mises à jour"
+          python fiches_ligues.py --donnees "$GITHUB_WORKSPACE" $OPTS_COUPES --ligues "${LIGUES:-por,ned,bel,tur,aut,gre,nor,eng2,bl2,sb,ll2}" || echo "::warning::fiches non mises à jour"
       - name: Publication
         env:
           JOURS: ${{ inputs.date }}${{ inputs.du }}${{ inputs.au && ' -> ' || '' }}${{ inputs.au }}

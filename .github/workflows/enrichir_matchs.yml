@@ -83,8 +83,12 @@ jobs:
         if: success() && steps.enr.outputs.championnats_modifies == 'true'
         env:
           PYTHONUNBUFFERED: "1"
+          FAMILLE: ${{ inputs.famille || 'tous' }}
+          CIBLES: ${{ inputs.cibles }}
         run: |
-          cd code && python fiches_ligues.py --donnees "$GITHUB_WORKSPACE" --coupes "$GITHUB_WORKSPACE/code" --sans-encyclo --budget-historique 0 --budget-joueurs 0
+          args=(--donnees "$GITHUB_WORKSPACE" --coupes "$GITHUB_WORKSPACE/code" --sans-encyclo --budget-historique 0 --budget-joueurs 0)
+          if [ "$FAMILLE" = "championnats" ] && [ -n "$CIBLES" ]; then args+=(--ligues "$CIBLES"); fi
+          cd code && python fiches_ligues.py "${args[@]}"
 
       - name: Publication
         if: ${{ !cancelled() }}
