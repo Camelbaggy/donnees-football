@@ -1,7 +1,7 @@
 name: Historique des classements (championnats)
 
-# Classements FINAUX des saisons passées des 13 championnats (principaux et secondaires, historique_classements.py du dépôt de code) : ESPN depuis 2002-03,
-# Wikipédia FR avant, page locale (IT / ES / DE / PT / NL / TR / NO) en secours ; contrôles j = g + n + p, buts pour = buts contre, barème.
+# Classements FINAUX des saisons passées des 39 championnats (historique_classements.py du dépôt de code) : ESPN depuis 2002-03,
+# Wikipédia FR avant, page locale (IT / ES / DE / PT / NL / TR / NO…) en secours ; contrôles j = g + n + p, buts pour = buts contre, barème.
 # N'écrit QUE championnats/historique/ (jamais l'état, jamais de notification). Reprenable (une saison lisible n'est plus
 # redemandée, sauf la dernière saison terminée), budget de 40 min, publication à la fin, puis se relance tant qu'il reste
 # des saisons ET que le passage a progressé. Groupe distinct de la collecte du jour : fichiers disjoints.
@@ -9,9 +9,9 @@ on:
   workflow_dispatch:
     inputs:
       ligues:
-        description: 'Championnats (fl1,fl2,pl,liga,sa,bl,por,ned,bel,tur,aut,gre,nor)'
+        description: 'Championnats (39 ligues par défaut ; séparées par des virgules)'
         required: false
-        default: 'fl1,fl2,pl,liga,sa,bl,por,ned,bel,tur,aut,gre,nor'
+        default: 'fl1,fl2,pl,liga,sa,bl,por,ned,bel,tur,aut,gre,nor,eng2,bl2,sb,ll2,bra,arg,col,ecu,uru,mex,mls,crc,hon,gua,egy,mar,alg,rsa,tun,ksa,jpn,kor,uae,qat,ofcpl,nzl'
         type: string
       ref:
         description: 'Branche du dépôt de code (essai)'
@@ -56,7 +56,7 @@ jobs:
           LIGUES: ${{ inputs.ligues }}
           RETENTER: ${{ inputs.retenter && '--retenter' || '' }}
         run: |
-          cd code && python historique_classements.py --budget-min 40 --donnees "$GITHUB_WORKSPACE" --ligues "${LIGUES:-fl1,fl2,pl,liga,sa,bl,por,ned,bel,tur,aut,gre,nor}" $RETENTER
+          cd code && python historique_classements.py --budget-min 40 --donnees "$GITHUB_WORKSPACE" --ligues "${LIGUES:-fl1,fl2,pl,liga,sa,bl,por,ned,bel,tur,aut,gre,nor,eng2,bl2,sb,ll2,bra,arg,col,ecu,uru,mex,mls,crc,hon,gua,egy,mar,alg,rsa,tun,ksa,jpn,kor,uae,qat,ofcpl,nzl}" $RETENTER
       - name: Publication
         if: ${{ !cancelled() }}
         run: |
@@ -67,5 +67,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           LIGUES: ${{ inputs.ligues }}
           REF: ${{ inputs.ref }}
+          RETENTER: ${{ inputs.retenter }}
         run: |
-          gh workflow run historique_classements.yml --repo "$GITHUB_REPOSITORY" --ref main -f "ligues=${LIGUES:-fl1,fl2,pl,liga,sa,bl,por,ned,bel,tur,aut,gre,nor}" -f "ref=${REF:-main}"
+          gh workflow run historique_classements.yml --repo "$GITHUB_REPOSITORY" --ref main -f "ligues=${LIGUES:-fl1,fl2,pl,liga,sa,bl,por,ned,bel,tur,aut,gre,nor,eng2,bl2,sb,ll2,bra,arg,col,ecu,uru,mex,mls,crc,hon,gua,egy,mar,alg,rsa,tun,ksa,jpn,kor,uae,qat,ofcpl,nzl}" -f "ref=${REF:-main}" -f "retenter=${RETENTER:-false}"

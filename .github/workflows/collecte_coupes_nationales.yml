@@ -1,6 +1,6 @@
 name: Coupes nationales (collecte d'un jour)
 
-# Coupe de France (à partir du 7e tour, ce qu'ESPN publie) et Trophée des champions (décision du propriétaire du 11/12/2026) : collecte d'UN jour
+# Coupes nationales (Coupe de France, Trophée des champions, FA Cup, DFB-Pokal, Coppa Italia, Copa del Rey) : collecte d'UN jour
 # (heure de Paris) par coupes_nationales.py (code de Camelbaggy/coupes-europe, branche `ref`), qui écrit coupes/<clé>/<édition>/, le programme des
 # matchs à venir (une fois par jour) et etat_coupes_nationales.json. Lancé par la veille (battement.yml / veille_secours.yml, veille_ligues.py,
 # famille « coupes nationales ») : premier relevé du jour (>= 9 h UTC, même sans match : il rafraîchit le programme) puis dès qu'un match est
@@ -14,9 +14,9 @@ on:
         required: false
         type: string
       coupes:
-        description: 'Coupes (cdf,tdc)'
+        description: 'Coupes (cdf,tdc,fac,dfb,cit,cdr)'
         required: false
-        default: 'cdf,tdc'
+        default: 'cdf,tdc,fac,dfb,cit,cdr'
         type: string
       ref:
         description: 'Branche du code (coupes-europe) à utiliser'
@@ -34,7 +34,7 @@ concurrency:
 jobs:
   collecte:
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
@@ -55,7 +55,7 @@ jobs:
           JOUR: ${{ inputs.date }}
           COUPES: ${{ inputs.coupes }}
         run: |
-          OPTS="--donnees $GITHUB_WORKSPACE --coupes ${COUPES:-cdf,tdc} --etat"
+          OPTS="--donnees $GITHUB_WORKSPACE --coupes ${COUPES:-cdf,tdc,fac,dfb,cit,cdr} --etat"
           if [ -n "$JOUR" ]; then OPTS="$OPTS --date $JOUR"; fi
           cd code && python coupes_nationales.py $OPTS
       - name: Publication

@@ -1,0 +1,85 @@
+name: Championnats Afrique / Asie / Océanie (collecte)
+
+# Championnats AFRIQUE / ASIE / OCÉANIE (Égypte, Maroc, Algérie, Afrique du Sud, Tunisie, Arabie saoudite, Japon, Corée du Sud, Émirats arabes unis, Qatar, OFC Pro League, Nouvelle-Zélande) :
+# même collecte que collecte_championnats.yml (code de Camelbaggy/coupes-europe, run_ligues.py), lancée par la veille (famille « monde »),
+# mais état séparé (etat_monde.json), AUCUNE alerte d'échec et aucune notification.
+on:
+  workflow_dispatch:
+    inputs:
+      date:
+        description: 'Jour (AAAA-MM-JJ ; vide = aujourd''hui UTC)'
+        required: false
+        type: string
+      du:
+        description: 'Plage : premier jour (AAAA-MM-JJ, avec « au »)'
+        required: false
+        type: string
+      au:
+        description: 'Plage : dernier jour'
+        required: false
+        type: string
+      ligues:
+        description: 'Championnats (egy,mar,alg,rsa,tun,ksa,jpn,kor,uae,qat,ofcpl,nzl)'
+        required: false
+        default: 'egy,mar,alg,rsa,tun,ksa,jpn,kor,uae,qat,ofcpl,nzl'
+        type: string
+      ref:
+        description: 'Branche du code (coupes-europe)'
+        required: false
+        default: 'main'
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: championnats-monde
+  cancel-in-progress: false
+
+jobs:
+  collecte:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/checkout@v4
+        with:
+          repository: Camelbaggy/coupes-europe
+          ref: ${{ inputs.ref }}
+          path: code
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Collecte
+        env:
+          PYTHONUNBUFFERED: "1"
+          JOUR: ${{ inputs.date }}
+          DU: ${{ inputs.du }}
+          AU: ${{ inputs.au }}
+          LIGUES: ${{ inputs.ligues }}
+        run: |
+          OPTS="--donnees $GITHUB_WORKSPACE --ligues ${LIGUES:-egy,mar,alg,rsa,tun,ksa,jpn,kor,uae,qat,ofcpl,nzl}"
+          if [ -n "$DU" ]; then OPTS="$OPTS --du $DU --au ${AU:-$DU}"; elif [ -n "$JOUR" ]; then OPTS="$OPTS --date $JOUR"; fi
+          cd code && python run_ligues.py $OPTS --etat
+
+      - name: Fiches de club et de joueur (jamais bloquant)
+        if: ${{ !cancelled() }}
+        env:
+          PYTHONUNBUFFERED: "1"
+          LIGUES: ${{ inputs.ligues }}
+          TRANSFERMARKT_BASE: ${{ vars.TRANSFERMARKT_BASE }}
+          TRANSFERMARKT_SOURCE: ${{ vars.TRANSFERMARKT_SOURCE }}
+        run: |
+          cd code
+          OPTS_COUPES=""
+          grep -q -- '--coupes' fiches_ligues.py && OPTS_COUPES="--coupes $GITHUB_WORKSPACE/code"
+          python fiches_ligues.py --donnees "$GITHUB_WORKSPACE" $OPTS_COUPES --ligues "${LIGUES:-egy,mar,alg,rsa,tun,ksa,jpn,kor,uae,qat,ofcpl,nzl}" || echo "::warning::fiches non mises à jour"
+
+      - name: Publication
+        env:
+          JOURS: ${{ inputs.date }}${{ inputs.du }}${{ inputs.au && ' -> ' || '' }}${{ inputs.au }}
+        run: |
+          .github/scripts/publier.sh "chore: championnats Afrique/Asie/Océanie ${JOURS:-du jour} (collecte)"

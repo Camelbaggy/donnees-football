@@ -1,0 +1,85 @@
+name: Championnats Amériques (CONMEBOL / CONCACAF)
+
+# Championnats AMÉRIQUES (CONMEBOL / CONCACAF : Brésil, Argentine, Colombie, Équateur, Uruguay, Mexique, MLS, Costa Rica, Honduras, Guatemala) :
+# même collecte que collecte_championnats.yml (code de Camelbaggy/coupes-europe, run_ligues.py), lancée par la veille (famille « ameriques »),
+# mais état séparé (etat_ameriques.json), AUCUNE alerte d'échec et aucune notification.
+on:
+  workflow_dispatch:
+    inputs:
+      date:
+        description: 'Jour (AAAA-MM-JJ ; vide = aujourd''hui UTC)'
+        required: false
+        type: string
+      du:
+        description: 'Plage : premier jour (AAAA-MM-JJ, avec « au »)'
+        required: false
+        type: string
+      au:
+        description: 'Plage : dernier jour'
+        required: false
+        type: string
+      ligues:
+        description: 'Championnats (bra,arg,col,ecu,uru,mex,mls,crc,hon,gua)'
+        required: false
+        default: 'bra,arg,col,ecu,uru,mex,mls,crc,hon,gua'
+        type: string
+      ref:
+        description: 'Branche du code (coupes-europe)'
+        required: false
+        default: 'main'
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: championnats-ameriques
+  cancel-in-progress: false
+
+jobs:
+  collecte:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/checkout@v4
+        with:
+          repository: Camelbaggy/coupes-europe
+          ref: ${{ inputs.ref }}
+          path: code
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Collecte
+        env:
+          PYTHONUNBUFFERED: "1"
+          JOUR: ${{ inputs.date }}
+          DU: ${{ inputs.du }}
+          AU: ${{ inputs.au }}
+          LIGUES: ${{ inputs.ligues }}
+        run: |
+          OPTS="--donnees $GITHUB_WORKSPACE --ligues ${LIGUES:-bra,arg,col,ecu,uru,mex,mls,crc,hon,gua}"
+          if [ -n "$DU" ]; then OPTS="$OPTS --du $DU --au ${AU:-$DU}"; elif [ -n "$JOUR" ]; then OPTS="$OPTS --date $JOUR"; fi
+          cd code && python run_ligues.py $OPTS --etat
+
+      - name: Fiches de club et de joueur (jamais bloquant)
+        if: ${{ !cancelled() }}
+        env:
+          PYTHONUNBUFFERED: "1"
+          LIGUES: ${{ inputs.ligues }}
+          TRANSFERMARKT_BASE: ${{ vars.TRANSFERMARKT_BASE }}
+          TRANSFERMARKT_SOURCE: ${{ vars.TRANSFERMARKT_SOURCE }}
+        run: |
+          cd code
+          OPTS_COUPES=""
+          grep -q -- '--coupes' fiches_ligues.py && OPTS_COUPES="--coupes $GITHUB_WORKSPACE/code"
+          python fiches_ligues.py --donnees "$GITHUB_WORKSPACE" $OPTS_COUPES --ligues "${LIGUES:-bra,arg,col,ecu,uru,mex,mls,crc,hon,gua}" || echo "::warning::fiches non mises à jour"
+
+      - name: Publication
+        env:
+          JOURS: ${{ inputs.date }}${{ inputs.du }}${{ inputs.au && ' -> ' || '' }}${{ inputs.au }}
+        run: |
+          .github/scripts/publier.sh "chore: championnats Amériques ${JOURS:-du jour} (collecte)"
