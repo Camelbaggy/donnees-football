@@ -2045,7 +2045,7 @@
    "por": {
     "statut": "partiel",
     "matchs": 4,
-    "termines": 2
+    "termines": 3
    },
    "ned": {
     "statut": "partiel",
@@ -2053,9 +2053,9 @@
     "termines": 4
    },
    "bel": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 4,
-    "termines": 2
+    "termines": 4
    },
    "tur": {
     "statut": "complet",
@@ -2068,9 +2068,9 @@
     "termines": 3
    },
    "gre": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 3,
-    "termines": 1
+    "termines": 3
    },
    "nor": {
     "statut": "complet",
@@ -2095,9 +2095,9 @@
    "ll2": {
     "statut": "partiel",
     "matchs": 5,
-    "termines": 2
+    "termines": 4
    }
   },
-  "maj": "2026-12-13T18:26:28Z"
+  "maj": "2026-12-13T20:23:59Z"
  }
 }
