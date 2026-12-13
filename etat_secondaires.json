@@ -2060,7 +2060,7 @@
    "tur": {
     "statut": "partiel",
     "matchs": 4,
-    "termines": 1
+    "termines": 3
    },
    "aut": {
     "statut": "partiel",
@@ -2078,6 +2078,6 @@
     "termines": 0
    }
   },
-  "maj": "2026-12-13T14:34:50Z"
+  "maj": "2026-12-13T15:05:38Z"
  }
 }
