@@ -46,11 +46,14 @@ jobs:
       - name: Photos complémentaires
         env:
           PYTHONUNBUFFERED: "1"
+          FORCER_INPUT: ${{ inputs.forcer }}
         run: |
           FORCER=""
-          if [ "${{ inputs.forcer }}" = "true" ]; then FORCER="--forcer"; fi
+          if [ "$FORCER_INPUT" = "true" ]; then FORCER="--forcer"; fi
           python code/transfermarkt.py --donnees . --coupes code ${FORCER}
           python code/photos_joueurs.py --donnees . --coupes code --budget-min 15 ${FORCER}
 
       - name: Publication
-        run: bash .github/scripts/publier.sh "chore: photos joueurs complémentaires (mise à jour automatique)"
+        if: ${{ !cancelled() }}
+        run: |
+          .github/scripts/publier.sh "chore: photos joueurs complémentaires (mise à jour automatique)"
