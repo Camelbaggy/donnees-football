@@ -2088,9 +2088,9 @@
     "termines": 0
    },
    "tur": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 1,
-    "termines": 0
+    "termines": 1
    },
    "aut": {
     "statut": "aucun_match",
@@ -2098,9 +2098,9 @@
     "termines": 0
    },
    "gre": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 1,
-    "termines": 0
+    "termines": 1
    },
    "nor": {
     "statut": "aucun_match",
@@ -2128,6 +2128,6 @@
     "termines": 0
    }
   },
-  "maj": "2026-12-13T23:10:02Z"
+  "maj": "2026-12-14T19:07:54Z"
  }
 }
