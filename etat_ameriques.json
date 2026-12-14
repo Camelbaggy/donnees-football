@@ -56,7 +56,7 @@
   "maj": "2026-12-14T00:06:27Z"
  },
  "2026-12-14": {
-  "statut": "partiel",
+  "statut": "complet",
   "ligues": {
    "bra": {
     "statut": "aucun_match",
@@ -84,9 +84,9 @@
     "termines": 0
    },
    "mex": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 1,
-    "termines": 0
+    "termines": 1
    },
    "mls": {
     "statut": "aucun_match",
@@ -109,6 +109,6 @@
     "termines": 1
    }
   },
-  "maj": "2026-12-14T02:16:21Z"
+  "maj": "2026-12-14T04:16:45Z"
  }
 }
