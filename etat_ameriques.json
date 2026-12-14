@@ -104,11 +104,11 @@
     "termines": 0
    },
    "gua": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 1,
-    "termines": 0
+    "termines": 1
    }
   },
-  "maj": "2026-12-14T01:45:04Z"
+  "maj": "2026-12-14T02:16:21Z"
  }
 }
