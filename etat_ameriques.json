@@ -1,6 +1,6 @@
 {
  "2026-12-13": {
-  "statut": "partiel",
+  "statut": "complet",
   "ligues": {
    "bra": {
     "statut": "aucun_match",
@@ -18,9 +18,9 @@
     "termines": 0
    },
    "ecu": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 3,
-    "termines": 0
+    "termines": 3
    },
    "uru": {
     "statut": "aucun_match",
@@ -43,9 +43,9 @@
     "termines": 2
    },
    "hon": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 2,
-    "termines": 1
+    "termines": 2
    },
    "gua": {
     "statut": "complet",
@@ -53,7 +53,7 @@
     "termines": 1
    }
   },
-  "maj": "2026-12-13T20:22:38Z"
+  "maj": "2026-12-14T00:06:27Z"
  },
  "2026-12-14": {
   "statut": "partiel",
