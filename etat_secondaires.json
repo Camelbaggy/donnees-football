@@ -1,35 +1,4 @@
 {
- "2026-10-14": {
-  "statut": "aucun_match",
-  "ligues": {
-   "nor": {
-    "statut": "aucun_match",
-    "matchs": 0,
-    "termines": 0
-   },
-   "por": {
-    "statut": "aucun_match",
-    "matchs": 0,
-    "termines": 0
-   },
-   "ned": {
-    "statut": "aucun_match",
-    "matchs": 0,
-    "termines": 0
-   },
-   "bel": {
-    "statut": "aucun_match",
-    "matchs": 0,
-    "termines": 0
-   },
-   "gre": {
-    "statut": "aucun_match",
-    "matchs": 0,
-    "termines": 0
-   }
-  },
-  "maj": "2026-11-26T06:43:00Z"
- },
  "2026-10-15": {
   "statut": "aucun_match",
   "ligues": {
@@ -2040,17 +2009,17 @@
   "maj": "2026-12-12T22:39:42Z"
  },
  "2026-12-13": {
-  "statut": "partiel",
+  "statut": "complet",
   "ligues": {
    "por": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 4,
-    "termines": 3
+    "termines": 4
    },
    "ned": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 5,
-    "termines": 4
+    "termines": 5
    },
    "bel": {
     "statut": "complet",
@@ -2088,17 +2057,17 @@
     "termines": 3
    },
    "sb": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 5,
-    "termines": 4
+    "termines": 5
    },
    "ll2": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 5,
-    "termines": 4
+    "termines": 5
    }
   },
-  "maj": "2026-12-13T20:23:59Z"
+  "maj": "2026-12-14T00:09:03Z"
  },
  "2026-12-14": {
   "statut": "partiel",
