@@ -648,12 +648,12 @@
   "maj": "2026-12-12T22:08:29Z"
  },
  "2026-12-13": {
-  "statut": "partiel",
+  "statut": "complet",
   "ligues": {
    "fl1": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 3,
-    "termines": 1
+    "termines": 3
    },
    "fl2": {
     "statut": "aucun_match",
@@ -661,26 +661,26 @@
     "termines": 0
    },
    "pl": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 5,
-    "termines": 3
+    "termines": 5
    },
    "liga": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 4,
-    "termines": 2
+    "termines": 4
    },
    "sa": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 4,
-    "termines": 2
+    "termines": 4
    },
    "bl": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 3,
-    "termines": 1
+    "termines": 3
    }
   },
-  "maj": "2026-12-13T17:18:09Z"
+  "maj": "2026-12-14T03:11:13Z"
  }
 }
