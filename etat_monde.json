@@ -150,9 +150,9 @@
     "termines": 0
    },
    "rsa": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 5,
-    "termines": 0
+    "termines": 5
    },
    "tun": {
     "statut": "aucun_match",
@@ -195,6 +195,6 @@
     "termines": 0
    }
   },
-  "maj": "2026-12-15T19:08:29Z"
+  "maj": "2026-12-15T19:41:00Z"
  }
 }
