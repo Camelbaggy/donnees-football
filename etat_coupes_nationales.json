@@ -29,9 +29,9 @@
   "coupes": {
    "cit": {
     "edition": "2026-27",
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 1,
-    "termines": 0,
+    "termines": 1,
     "tours": [
      "round-of-16"
     ],
@@ -41,13 +41,13 @@
     "edition": "2026-27",
     "statut": "partiel",
     "matchs": 5,
-    "termines": 2,
+    "termines": 3,
     "tours": [
      "round-of-32"
     ],
     "pro": true
    }
   },
-  "maj": "2026-12-15T20:02:08Z"
+  "maj": "2026-12-15T22:08:29Z"
  }
 }
