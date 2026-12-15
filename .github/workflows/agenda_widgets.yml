@@ -1,0 +1,49 @@
+name: Agenda des widgets Android
+
+# Agenda des matchs de J-3 à J+7 (toutes compétitions suivies) lu par les widgets de l'appli Android : agenda_widgets.py (code de
+# Camelbaggy/coupes-europe, branche `ref`) à partir des fichiers DÉJÀ publiés (ce dépôt en local, coupes-europe sur Pages) -> agenda/agenda.json.
+# Lancé par la veille (battement.yml / veille_secours.yml -> veille_ligues.py, passage_agenda) : toutes les 20 min autour des matchs, sinon toutes
+# les 3 h. Groupe distinct de la collecte : ne gêne ni ne dépend d'elle ; aucune alerte (les widgets gardent leur dernière donnée).
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: 'Branche du code (coupes-europe) à utiliser'
+        required: false
+        default: 'main'
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: agenda-widgets
+  cancel-in-progress: false
+
+jobs:
+  agenda:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: Camelbaggy/coupes-europe
+          ref: ${{ inputs.ref || 'main' }}
+          path: code
+          sparse-checkout: |
+            *.py
+            /*.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Agenda
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: |
+          mkdir -p agenda
+          cd code && python agenda_widgets.py --donnees "$GITHUB_WORKSPACE" --sortie "$GITHUB_WORKSPACE/agenda/agenda.json"
+      - name: Publication
+        run: |
+          .github/scripts/publier.sh "chore: agenda des widgets"
