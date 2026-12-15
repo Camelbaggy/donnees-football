@@ -8,6 +8,7 @@ git config user.email "github-actions[bot]@users.noreply.github.com"
 [ -d championnats ] && git add championnats
 [ -d internationales ] && git add internationales
 [ -d coupes ] && git add coupes
+[ -d agenda ] && git add agenda
 [ -f etat_championnats.json ] && git add etat_championnats.json
 [ -f etat_secondaires.json ] && git add etat_secondaires.json
 [ -f etat_ameriques.json ] && git add etat_ameriques.json
