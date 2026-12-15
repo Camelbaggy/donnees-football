@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       ligues:
-        description: 'Championnats à reconstituer (ex. fl1,fl2,pl,liga,sa,bl ou por,ned,… ; 44 disponibles)'
+        description: 'Championnats à reconstituer (ex. fl1,fl2,pl,liga,sa,bl ou por,ned,… ; 45 disponibles)'
         required: false
         default: 'fl1,fl2,pl,liga,sa,bl'
         type: string
