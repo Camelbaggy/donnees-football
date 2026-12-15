@@ -132,12 +132,12 @@
   "maj": "2026-12-14T21:02:46Z"
  },
  "2026-12-15": {
-  "statut": "partiel",
+  "statut": "complet",
   "ligues": {
    "egy": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 3,
-    "termines": 1
+    "termines": 3
    },
    "mar": {
     "statut": "aucun_match",
@@ -145,9 +145,9 @@
     "termines": 0
    },
    "alg": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 1,
-    "termines": 0
+    "termines": 1
    },
    "rsa": {
     "statut": "complet",
@@ -195,6 +195,6 @@
     "termines": 0
    }
   },
-  "maj": "2026-12-15T19:41:00Z"
+  "maj": "2026-12-15T22:25:15Z"
  }
 }
