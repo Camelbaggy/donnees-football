@@ -137,7 +137,7 @@
    "egy": {
     "statut": "partiel",
     "matchs": 3,
-    "termines": 0
+    "termines": 1
    },
    "mar": {
     "statut": "aucun_match",
@@ -195,6 +195,6 @@
     "termines": 0
    }
   },
-  "maj": "2026-12-15T17:01:01Z"
+  "maj": "2026-12-15T18:46:41Z"
  }
 }
