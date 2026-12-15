@@ -49,5 +49,31 @@
    }
   },
   "maj": "2026-12-15T22:46:30Z"
+ },
+ "2026-12-16": {
+  "statut": "partiel",
+  "coupes": {
+   "cit": {
+    "edition": "2026-27",
+    "statut": "partiel",
+    "matchs": 1,
+    "termines": 0,
+    "tours": [
+     "round-of-16"
+    ],
+    "pro": true
+   },
+   "cdr": {
+    "edition": "2026-27",
+    "statut": "partiel",
+    "matchs": 7,
+    "termines": 0,
+    "tours": [
+     "round-of-32"
+    ],
+    "pro": true
+   }
+  },
+  "maj": "2026-12-15T23:07:29Z"
  }
 }
