@@ -1,0 +1,68 @@
+name: Transferts et valeurs FotMob
+
+# Transferts des clubs (pages équipe FotMob) et estimations de valeur FotMob (SciSports)
+# des joueurs dont l'id FotMob est prouvé -> championnats/transferts/ (code : transferts_fotmob.py de coupes-europe).
+# Se relance tant que le passage s'est arrêté sur son budget ET a modifié des fichiers.
+on:
+  schedule:
+    - cron: '23 3 * * *'
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: 'Branche du code (coupes-europe)'
+        required: false
+        default: 'main'
+        type: string
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: championnats
+  cancel-in-progress: false
+
+jobs:
+  transferts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/checkout@v4
+        with:
+          repository: Camelbaggy/coupes-europe
+          ref: ${{ inputs.ref || 'main' }}
+          path: code
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Transferts et valeurs
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: |
+          python code/transferts_fotmob.py --donnees . --coupes code --budget-min 40
+
+      - name: Publication
+        id: pub
+        if: ${{ !cancelled() }}
+        run: |
+          avant=$(git rev-parse HEAD)
+          .github/scripts/publier.sh "chore: transferts et valeurs FotMob (mise à jour automatique)"
+          if [ "$(git rev-parse HEAD)" != "$avant" ]; then echo "change=1" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Relance si budget épuisé
+        if: ${{ success() && steps.pub.outputs.change == '1' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REF: ${{ inputs.ref }}
+        run: |
+          arret=$(python -c "import json;d=json.load(open('championnats/transferts/etat.json'));p=d.get('dernier_passage') or {};print(any((p.get(k) or {}).get('arret')=='budget' for k in ('valeurs','equipes')))" 2>/dev/null || echo False)
+          echo "arret budget : $arret"
+          if [ "$arret" = "True" ]; then
+            gh workflow run transferts_fotmob.yml --repo "$GITHUB_REPOSITORY" --ref main -f "ref=${REF:-main}"
+          fi
