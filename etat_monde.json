@@ -216,9 +216,9 @@
     "termines": 0
    },
    "rsa": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 2,
-    "termines": 1
+    "termines": 2
    },
    "tun": {
     "statut": "aucun_match",
@@ -226,9 +226,9 @@
     "termines": 0
    },
    "ksa": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 3,
-    "termines": 2
+    "termines": 3
    },
    "jpn": {
     "statut": "complet",
@@ -261,6 +261,6 @@
     "termines": 0
    }
   },
-  "maj": "2026-12-16T16:54:10Z"
+  "maj": "2026-12-16T18:08:35Z"
  }
 }
