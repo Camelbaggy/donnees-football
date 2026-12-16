@@ -198,12 +198,12 @@
   "maj": "2026-12-15T22:25:15Z"
  },
  "2026-12-16": {
-  "statut": "partiel",
+  "statut": "complet",
   "ligues": {
    "egy": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 3,
-    "termines": 0
+    "termines": 3
    },
    "mar": {
     "statut": "aucun_match",
@@ -261,6 +261,6 @@
     "termines": 0
    }
   },
-  "maj": "2026-12-16T18:08:35Z"
+  "maj": "2026-12-16T20:05:44Z"
  }
 }
