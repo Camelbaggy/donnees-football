@@ -51,13 +51,13 @@
   "maj": "2026-12-16T00:02:52Z"
  },
  "2026-12-16": {
-  "statut": "partiel",
+  "statut": "complet",
   "coupes": {
    "cit": {
     "edition": "2026-27",
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 1,
-    "termines": 0,
+    "termines": 1,
     "tours": [
      "round-of-16"
     ],
@@ -74,6 +74,6 @@
     "pro": true
    }
   },
-  "maj": "2026-12-16T22:12:19Z"
+  "maj": "2026-12-16T22:32:40Z"
  }
 }
