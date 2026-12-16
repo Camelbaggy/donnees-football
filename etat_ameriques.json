@@ -222,5 +222,61 @@
    }
   },
   "maj": "2026-12-15T23:09:27Z"
+ },
+ "2026-12-17": {
+  "statut": "partiel",
+  "ligues": {
+   "bra": {
+    "statut": "aucun_match",
+    "matchs": 0,
+    "termines": 0
+   },
+   "arg": {
+    "statut": "aucun_match",
+    "matchs": 0,
+    "termines": 0
+   },
+   "col": {
+    "statut": "partiel",
+    "matchs": 1,
+    "termines": 0
+   },
+   "ecu": {
+    "statut": "aucun_match",
+    "matchs": 0,
+    "termines": 0
+   },
+   "uru": {
+    "statut": "aucun_match",
+    "matchs": 0,
+    "termines": 0
+   },
+   "mex": {
+    "statut": "aucun_match",
+    "matchs": 0,
+    "termines": 0
+   },
+   "mls": {
+    "statut": "aucun_match",
+    "matchs": 0,
+    "termines": 0
+   },
+   "crc": {
+    "statut": "aucun_match",
+    "matchs": 0,
+    "termines": 0
+   },
+   "hon": {
+    "statut": "partiel",
+    "matchs": 1,
+    "termines": 0
+   },
+   "gua": {
+    "statut": "partiel",
+    "matchs": 1,
+    "termines": 0
+   }
+  },
+  "maj": "2026-12-16T23:06:40Z"
  }
 }
