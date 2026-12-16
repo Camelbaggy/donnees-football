@@ -56,19 +56,19 @@
   "maj": "2026-12-12T21:06:24Z"
  },
  "2026-12-16": {
-  "statut": "partiel",
+  "statut": "complet",
   "matchs": 1,
-  "termines": 0,
+  "termines": 1,
   "comps": {
    "ci": {
     "edition": 2026,
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 1,
-    "termines": 0,
+    "termines": 1,
     "france": true,
     "phase_finale": false
    }
   },
-  "maj": "2026-12-15T23:07:51Z"
+  "maj": "2026-12-16T18:07:24Z"
  }
 }
