@@ -294,7 +294,7 @@
    "ksa": {
     "statut": "partiel",
     "matchs": 2,
-    "termines": 0
+    "termines": 1
    },
    "jpn": {
     "statut": "aucun_match",
@@ -327,6 +327,6 @@
     "termines": 0
    }
   },
-  "maj": "2026-12-16T23:04:17Z"
+  "maj": "2026-12-17T16:53:08Z"
  }
 }
