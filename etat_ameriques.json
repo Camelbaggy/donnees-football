@@ -237,9 +237,9 @@
     "termines": 0
    },
    "col": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 1,
-    "termines": 0
+    "termines": 1
    },
    "ecu": {
     "statut": "aucun_match",
@@ -277,6 +277,6 @@
     "termines": 0
    }
   },
-  "maj": "2026-12-16T23:06:40Z"
+  "maj": "2026-12-17T02:58:26Z"
  }
 }
