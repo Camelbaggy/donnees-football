@@ -267,9 +267,9 @@
     "termines": 0
    },
    "hon": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 1,
-    "termines": 0
+    "termines": 1
    },
    "gua": {
     "statut": "partiel",
@@ -277,6 +277,6 @@
     "termines": 0
    }
   },
-  "maj": "2026-12-17T02:58:26Z"
+  "maj": "2026-12-17T04:16:33Z"
  }
 }
