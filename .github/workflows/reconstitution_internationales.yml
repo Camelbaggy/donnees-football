@@ -59,6 +59,9 @@ jobs:
           PYTHONUNBUFFERED: "1"
           COMP: ${{ inputs.comp }}
           EDITION: ${{ inputs.edition }}
+          # Résumés des clubs français / de l'équipe de France des jours rejoués : Gemini dans la limite de 5 min (le reste : déterministe, puis rattrapage IA)
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          AI_BUDGET_SECONDS: "300"
         run: |
           args=()
           [ -n "$COMP" ] && args+=(--comp "$COMP")

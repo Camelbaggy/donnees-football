@@ -1,0 +1,96 @@
+name: Rattrapage IA des compétitions internationales
+
+# Résumés des matchs des clubs français (Coupe intercontinentale, Coupe du monde des clubs…) et de l'équipe de France (Ligue des nations,
+# Coupe du monde, éliminatoires…) des fichiers déjà publiés : `run_internationales.py --rattraper-ia` (resumes_intl.py du dépôt de code) crée
+# les cartes `french_clubs_focus` manquantes et remplace par un résumé Gemini contrôlé les cartes déterministes (3 essais au plus), du match
+# le plus récent au plus ancien. Ne touche à rien d'autre dans les fichiers de jour. Secret GEMINI_API_KEY : sans lui, seules les cartes
+# déterministes manquantes sont créées (aucun échec). Cron 2 fois par jour + dispatch ; se relance tant qu'il reste des cartes ET que le
+# passage a progressé. Même groupe que la collecte et la reconstitution internationales (mêmes dossiers, un seul passage à la fois).
+on:
+  schedule:
+    - cron: '41 6 * * *'
+    - cron: '41 15 * * *'
+  workflow_dispatch:
+    inputs:
+      comp:
+        description: 'Compétition seule (ci, ldn, cdm, cdmc ; vide = éditions récentes par défaut)'
+        required: false
+        default: ''
+        type: string
+      edition:
+        description: 'Édition (avec comp ; ex. 2026, 2027 pour la Ligue des nations 2026-27)'
+        required: false
+        default: ''
+        type: string
+      max_cartes:
+        description: 'Résumés Gemini au plus par passage'
+        required: false
+        default: '10'
+        type: string
+      depuis:
+        description: 'Premier jour traité (AAAA-MM-JJ ; vide = 2025-06-01)'
+        required: false
+        default: ''
+        type: string
+      ref:
+        description: 'Branche du code (coupes-europe) à utiliser'
+        required: false
+        default: 'main'
+        type: string
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: internationales
+  cancel-in-progress: false
+
+jobs:
+  rattrapage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: Camelbaggy/coupes-europe
+          ref: ${{ inputs.ref || 'main' }}
+          path: code
+          sparse-checkout: |
+            *.py
+            /*.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Rattrapage IA
+        id: ia
+        env:
+          PYTHONUNBUFFERED: "1"
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          AI_BUDGET_SECONDS: "900"
+          COMP: ${{ inputs.comp }}
+          EDITION: ${{ inputs.edition }}
+          MAX_CARTES: ${{ inputs.max_cartes || '10' }}
+          DEPUIS: ${{ inputs.depuis }}
+        run: |
+          args=()
+          [ -n "$COMP" ] && args+=(--comp "$COMP")
+          [ -n "$EDITION" ] && args+=(--edition "$EDITION")
+          [ -n "$DEPUIS" ] && args+=(--depuis "$DEPUIS")
+          cd code && python run_internationales.py --rattraper-ia --max-cartes "$MAX_CARTES" --donnees "$GITHUB_WORKSPACE" "${args[@]}"
+      - name: Publication
+        if: ${{ !cancelled() }}
+        run: |
+          .github/scripts/publier.sh "chore: résumés des compétitions internationales (rattrapage IA)"
+      - name: Relance tant qu'il reste des cartes (et que ce passage a progressé)
+        if: success() && steps.ia.outputs.restants != '' && steps.ia.outputs.restants != '0' && steps.ia.outputs.traites != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COMP: ${{ inputs.comp }}
+          EDITION: ${{ inputs.edition }}
+          MAX_CARTES: ${{ inputs.max_cartes || '10' }}
+          DEPUIS: ${{ inputs.depuis }}
+          REF: ${{ inputs.ref || 'main' }}
+        run: gh workflow run rattrapage_ia_internationales.yml --repo "$GITHUB_REPOSITORY" --ref main -f "comp=$COMP" -f "edition=$EDITION" -f "max_cartes=$MAX_CARTES" -f "depuis=$DEPUIS" -f "ref=$REF"
