@@ -91,5 +91,21 @@
    }
   },
   "maj": "2026-12-17T22:09:04Z"
+ },
+ "2026-12-18": {
+  "statut": "partiel",
+  "coupes": {
+   "cdf": {
+    "edition": "2026-27",
+    "statut": "partiel",
+    "matchs": 9,
+    "termines": 0,
+    "tours": [
+     "round-of-64"
+    ],
+    "pro": true
+   }
+  },
+  "maj": "2026-12-17T23:11:34Z"
  }
 }
