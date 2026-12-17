@@ -27,6 +27,8 @@ Tout est en français (logs, messages de commit).
 - `historique_internationales.yml` (cron lundi 6 h 23 UTC + dispatch : `comps`, `relire`, `ref` ; auto-relance ; groupe `internationales`, timeout 58 min, budget 45) :
   `histoire_internationale.py` du dépôt de code -> `internationales/historique/` (`<comp>.json` = résultats de TOUTES les éditions, `equipes/<code>.json` = bilans et
   palmarès calculés, `index.json`, `etat.json`). Premier remplissage : `gh workflow run historique_internationales.yml --ref main` (un passage suffit, ~1 min). Ni état ni alerte.
+- `rattrapage_ia_internationales.yml` (cron 6 h 41 et 15 h 41 UTC + dispatch : `comp`, `edition`, `max_cartes`, `depuis`, `ref` ; auto-relance ; groupe `internationales`) : résumés des matchs des clubs français et de l'équipe de France
+  (`run_internationales.py --rattraper-ia`, `resumes_intl.py` du dépôt de code) -> cartes `french_clubs_focus` des fichiers de jour. Secret `GEMINI_API_KEY` (aussi passé à la collecte et à la reconstitution, `AI_BUDGET_SECONDS`) ; sans lui : résumés déterministes, aucun échec.
 - `internationales/fiches/` : `collecte_internationales.yml` et `reconstitution_internationales.yml` exécutent `fiches_internationales.py` après la collecte
   (étape « Fiches (jamais bloquant) », 12 min au plus) : `fiches/selections/`, `fiches/clubs/`, `fiches/joueurs/`, `fiches/cache/`. Fichiers générés seulement.
 - `collecte_coupes_nationales.yml` (dispatch : `date` facultative, `coupes`, `ref` ; groupe `coupes-nationales`, timeout 50 min) : UN jour de la Coupe de France (dès le 7e tour, ESPN) et du Trophée des champions
