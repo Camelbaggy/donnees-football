@@ -345,7 +345,7 @@
    "alg": {
     "statut": "partiel",
     "matchs": 3,
-    "termines": 0
+    "termines": 1
    },
    "rsa": {
     "statut": "aucun_match",
@@ -358,9 +358,9 @@
     "termines": 0
    },
    "ksa": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 2,
-    "termines": 1
+    "termines": 2
    },
    "jpn": {
     "statut": "aucun_match",
@@ -393,6 +393,6 @@
     "termines": 0
    }
   },
-  "maj": "2026-12-18T15:08:35Z"
+  "maj": "2026-12-18T16:56:34Z"
  }
 }
