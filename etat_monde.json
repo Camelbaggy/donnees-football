@@ -343,9 +343,9 @@
     "termines": 0
    },
    "alg": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 3,
-    "termines": 1
+    "termines": 3
    },
    "rsa": {
     "statut": "aucun_match",
@@ -393,6 +393,6 @@
     "termines": 0
    }
   },
-  "maj": "2026-12-18T16:56:34Z"
+  "maj": "2026-12-18T19:16:55Z"
  }
 }
