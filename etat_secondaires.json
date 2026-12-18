@@ -2310,7 +2310,7 @@
   "maj": "2026-12-17T21:35:25Z"
  },
  "2026-12-18": {
-  "statut": "partiel",
+  "statut": "complet",
   "ligues": {
    "por": {
     "statut": "aucun_match",
@@ -2348,9 +2348,9 @@
     "termines": 0
    },
    "eng2": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 1,
-    "termines": 0
+    "termines": 1
    },
    "bl2": {
     "statut": "complet",
@@ -2398,6 +2398,6 @@
     "termines": 0
    }
   },
-  "maj": "2026-12-18T21:55:59Z"
+  "maj": "2026-12-18T22:17:19Z"
  }
 }
