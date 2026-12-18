@@ -856,11 +856,11 @@
     "termines": 1
    },
    "bl": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 1,
-    "termines": 0
+    "termines": 1
    }
   },
-  "maj": "2026-12-18T19:37:25Z"
+  "maj": "2026-12-18T21:33:55Z"
  }
 }
