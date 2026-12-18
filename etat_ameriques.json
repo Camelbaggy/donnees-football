@@ -224,7 +224,7 @@
   "maj": "2026-12-15T23:09:27Z"
  },
  "2026-12-17": {
-  "statut": "partiel",
+  "statut": "complet",
   "ligues": {
    "bra": {
     "statut": "aucun_match",
@@ -272,12 +272,12 @@
     "termines": 1
    },
    "gua": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 1,
-    "termines": 0
+    "termines": 1
    }
   },
-  "maj": "2026-12-17T04:16:33Z"
+  "maj": "2026-12-18T00:08:14Z"
  },
  "2026-12-18": {
   "statut": "aucun_match",
