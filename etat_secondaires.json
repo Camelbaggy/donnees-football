@@ -2318,9 +2318,9 @@
     "termines": 0
    },
    "ned": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 1,
-    "termines": 0
+    "termines": 1
    },
    "bel": {
     "statut": "partiel",
@@ -2398,6 +2398,6 @@
     "termines": 0
    }
   },
-  "maj": "2026-12-18T19:37:42Z"
+  "maj": "2026-12-18T21:03:46Z"
  }
 }
