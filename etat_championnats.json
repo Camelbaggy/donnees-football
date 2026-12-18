@@ -853,7 +853,7 @@
    "sa": {
     "statut": "partiel",
     "matchs": 2,
-    "termines": 0
+    "termines": 1
    },
    "bl": {
     "statut": "partiel",
@@ -861,6 +861,6 @@
     "termines": 0
    }
   },
-  "maj": "2026-12-17T23:13:49Z"
+  "maj": "2026-12-18T19:37:25Z"
  }
 }
