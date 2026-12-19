@@ -409,19 +409,19 @@
     "termines": 0
    },
    "alg": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 2,
-    "termines": 0
+    "termines": 2
    },
    "rsa": {
     "statut": "partiel",
     "matchs": 3,
-    "termines": 0
+    "termines": 2
    },
    "tun": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 1,
-    "termines": 0
+    "termines": 1
    },
    "ksa": {
     "statut": "aucun_match",
@@ -459,6 +459,6 @@
     "termines": 0
    }
   },
-  "maj": "2026-12-19T09:07:15Z"
+  "maj": "2026-12-19T15:37:03Z"
  }
 }
