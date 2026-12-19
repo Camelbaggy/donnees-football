@@ -2388,9 +2388,9 @@
     "termines": 1
    },
    "tur": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 3,
-    "termines": 2
+    "termines": 3
    },
    "aut": {
     "statut": "aucun_match",
@@ -2420,7 +2420,7 @@
    "sb": {
     "statut": "partiel",
     "matchs": 7,
-    "termines": 5
+    "termines": 6
    },
    "ll2": {
     "statut": "partiel",
@@ -2458,6 +2458,6 @@
     "termines": 0
    }
   },
-  "maj": "2026-12-19T17:36:10Z"
+  "maj": "2026-12-19T18:29:08Z"
  }
 }
