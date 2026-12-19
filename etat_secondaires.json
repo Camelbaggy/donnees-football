@@ -2400,7 +2400,7 @@
    "gre": {
     "statut": "partiel",
     "matchs": 3,
-    "termines": 1
+    "termines": 2
    },
    "nor": {
     "statut": "aucun_match",
@@ -2425,7 +2425,7 @@
    "ll2": {
     "statut": "partiel",
     "matchs": 5,
-    "termines": 2
+    "termines": 4
    },
    "den": {
     "statut": "aucun_match",
@@ -2458,6 +2458,6 @@
     "termines": 0
    }
   },
-  "maj": "2026-12-19T19:19:01Z"
+  "maj": "2026-12-19T19:45:34Z"
  }
 }
