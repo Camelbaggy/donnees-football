@@ -2410,7 +2410,7 @@
    "eng2": {
     "statut": "partiel",
     "matchs": 11,
-    "termines": 0
+    "termines": 5
    },
    "bl2": {
     "statut": "partiel",
@@ -2458,6 +2458,6 @@
     "termines": 0
    }
   },
-  "maj": "2026-12-19T14:13:46Z"
+  "maj": "2026-12-19T14:35:33Z"
  }
 }
