@@ -2415,7 +2415,7 @@
    "bl2": {
     "statut": "partiel",
     "matchs": 4,
-    "termines": 0
+    "termines": 3
    },
    "sb": {
     "statut": "partiel",
@@ -2458,6 +2458,6 @@
     "termines": 0
    }
   },
-  "maj": "2026-12-19T12:37:17Z"
+  "maj": "2026-12-19T14:13:46Z"
  }
 }
