@@ -109,19 +109,19 @@
   "maj": "2026-12-18T22:15:38Z"
  },
  "2026-12-19": {
-  "statut": "partiel",
+  "statut": "complet",
   "coupes": {
    "cdf": {
     "edition": "2026-27",
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 12,
-    "termines": 11,
+    "termines": 12,
     "tours": [
      "round-of-64"
     ],
     "pro": true
    }
   },
-  "maj": "2026-12-19T19:12:19Z"
+  "maj": "2026-12-19T22:02:48Z"
  }
 }
