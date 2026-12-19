@@ -2375,12 +2375,12 @@
    "por": {
     "statut": "partiel",
     "matchs": 2,
-    "termines": 0
+    "termines": 1
    },
    "ned": {
     "statut": "partiel",
     "matchs": 3,
-    "termines": 1
+    "termines": 2
    },
    "bel": {
     "statut": "partiel",
@@ -2398,9 +2398,9 @@
     "termines": 0
    },
    "gre": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 3,
-    "termines": 2
+    "termines": 3
    },
    "nor": {
     "statut": "aucun_match",
@@ -2445,12 +2445,12 @@
    "sui": {
     "statut": "partiel",
     "matchs": 3,
-    "termines": 0
+    "termines": 2
    },
    "cyp": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 2,
-    "termines": 1
+    "termines": 2
    },
    "fl3": {
     "statut": "aucun_match",
@@ -2458,6 +2458,6 @@
     "termines": 0
    }
   },
-  "maj": "2026-12-19T19:45:34Z"
+  "maj": "2026-12-19T20:07:37Z"
  }
 }
