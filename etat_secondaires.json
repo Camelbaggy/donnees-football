@@ -2385,7 +2385,7 @@
    "bel": {
     "statut": "partiel",
     "matchs": 4,
-    "termines": 0
+    "termines": 1
    },
    "tur": {
     "statut": "partiel",
@@ -2400,7 +2400,7 @@
    "gre": {
     "statut": "partiel",
     "matchs": 3,
-    "termines": 0
+    "termines": 1
    },
    "nor": {
     "statut": "aucun_match",
@@ -2408,9 +2408,9 @@
     "termines": 0
    },
    "eng2": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 11,
-    "termines": 5
+    "termines": 11
    },
    "bl2": {
     "statut": "partiel",
@@ -2458,6 +2458,6 @@
     "termines": 0
    }
   },
-  "maj": "2026-12-19T16:11:55Z"
+  "maj": "2026-12-19T17:17:31Z"
  }
 }
