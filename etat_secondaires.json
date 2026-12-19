@@ -2373,14 +2373,14 @@
   "statut": "partiel",
   "ligues": {
    "por": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 2,
-    "termines": 1
+    "termines": 2
    },
    "ned": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 3,
-    "termines": 2
+    "termines": 3
    },
    "bel": {
     "statut": "complet",
@@ -2423,9 +2423,9 @@
     "termines": 7
    },
    "ll2": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 5,
-    "termines": 4
+    "termines": 5
    },
    "den": {
     "statut": "aucun_match",
@@ -2458,6 +2458,6 @@
     "termines": 0
    }
   },
-  "maj": "2026-12-19T21:54:49Z"
+  "maj": "2026-12-19T22:34:11Z"
  }
 }
