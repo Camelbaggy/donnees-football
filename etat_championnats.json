@@ -887,9 +887,9 @@
     "termines": 3
    },
    "sa": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 3,
-    "termines": 2
+    "termines": 3
    },
    "bl": {
     "statut": "complet",
@@ -897,6 +897,6 @@
     "termines": 5
    }
   },
-  "maj": "2026-12-19T19:33:29Z"
+  "maj": "2026-12-19T21:52:43Z"
  }
 }
