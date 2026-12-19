@@ -336,7 +336,7 @@
   "maj": "2026-12-17T23:13:26Z"
  },
  "2026-12-19": {
-  "statut": "partiel",
+  "statut": "complet",
   "ligues": {
    "bra": {
     "statut": "aucun_match",
@@ -369,9 +369,9 @@
     "termines": 0
    },
    "mls": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 1,
-    "termines": 0
+    "termines": 1
    },
    "crc": {
     "statut": "aucun_match",
@@ -389,6 +389,6 @@
     "termines": 0
    }
   },
-  "maj": "2026-12-18T23:07:02Z"
+  "maj": "2026-12-19T04:31:45Z"
  }
 }
