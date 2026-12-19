@@ -2390,7 +2390,7 @@
    "tur": {
     "statut": "partiel",
     "matchs": 3,
-    "termines": 1
+    "termines": 2
    },
    "aut": {
     "statut": "aucun_match",
@@ -2425,7 +2425,7 @@
    "ll2": {
     "statut": "partiel",
     "matchs": 5,
-    "termines": 0
+    "termines": 1
    },
    "den": {
     "statut": "aucun_match",
@@ -2458,6 +2458,6 @@
     "termines": 0
    }
   },
-  "maj": "2026-12-19T14:35:33Z"
+  "maj": "2026-12-19T15:07:03Z"
  }
 }
