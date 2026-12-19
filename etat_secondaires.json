@@ -2383,9 +2383,9 @@
     "termines": 2
    },
    "bel": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 4,
-    "termines": 2
+    "termines": 4
    },
    "tur": {
     "statut": "complet",
@@ -2413,14 +2413,14 @@
     "termines": 11
    },
    "bl2": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 4,
-    "termines": 3
+    "termines": 4
    },
    "sb": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 7,
-    "termines": 6
+    "termines": 7
    },
    "ll2": {
     "statut": "partiel",
@@ -2458,6 +2458,6 @@
     "termines": 0
    }
   },
-  "maj": "2026-12-19T20:07:37Z"
+  "maj": "2026-12-19T21:54:49Z"
  }
 }
