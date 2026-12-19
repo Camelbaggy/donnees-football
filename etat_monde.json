@@ -429,9 +429,9 @@
     "termines": 0
    },
    "jpn": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 10,
-    "termines": 8
+    "termines": 10
    },
    "kor": {
     "statut": "aucun_match",
@@ -459,6 +459,6 @@
     "termines": 0
    }
   },
-  "maj": "2026-12-19T08:02:12Z"
+  "maj": "2026-12-19T09:07:15Z"
  }
 }
