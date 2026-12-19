@@ -98,7 +98,7 @@
  "2026-12-19": {
   "statut": "partiel",
   "matchs": 8,
-  "termines": 0,
+  "termines": 1,
   "comps": {
    "cafcl": {
     "edition": 2027,
@@ -112,11 +112,11 @@
     "edition": 2027,
     "statut": "partiel",
     "matchs": 4,
-    "termines": 0,
+    "termines": 1,
     "france": false,
     "phase_finale": false
    }
   },
-  "maj": "2026-12-18T23:05:04Z"
+  "maj": "2026-12-19T15:03:40Z"
  }
 }
