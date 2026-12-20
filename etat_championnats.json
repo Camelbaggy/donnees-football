@@ -928,11 +928,11 @@
     "termines": 4
    },
    "bl": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 3,
-    "termines": 2
+    "termines": 3
    }
   },
-  "maj": "2026-12-20T19:36:07Z"
+  "maj": "2026-12-20T21:12:38Z"
  }
 }
