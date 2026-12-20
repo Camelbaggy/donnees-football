@@ -480,14 +480,14 @@
     "termines": 0
    },
    "rsa": {
-    "statut": "partiel",
-    "matchs": 4,
-    "termines": 1
+    "statut": "complet",
+    "matchs": 3,
+    "termines": 3
    },
    "tun": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 4,
-    "termines": 0
+    "termines": 4
    },
    "ksa": {
     "statut": "aucun_match",
@@ -525,6 +525,6 @@
     "termines": 0
    }
   },
-  "maj": "2026-12-20T11:03:24Z"
+  "maj": "2026-12-20T15:39:02Z"
  }
 }
