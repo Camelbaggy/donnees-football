@@ -2485,7 +2485,7 @@
    "ll2": {
     "statut": "partiel",
     "matchs": 5,
-    "termines": 1
+    "termines": 2
    },
    "den": {
     "statut": "aucun_match",
@@ -2510,7 +2510,7 @@
    "cyp": {
     "statut": "partiel",
     "matchs": 3,
-    "termines": 1
+    "termines": 2
    },
    "fl3": {
     "statut": "aucun_match",
@@ -2518,6 +2518,6 @@
     "termines": 0
    }
   },
-  "maj": "2026-12-20T17:07:46Z"
+  "maj": "2026-12-20T17:28:47Z"
  }
 }
