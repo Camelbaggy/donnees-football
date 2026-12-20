@@ -2480,7 +2480,7 @@
    "sb": {
     "statut": "partiel",
     "matchs": 2,
-    "termines": 0
+    "termines": 1
    },
    "ll2": {
     "statut": "partiel",
@@ -2518,6 +2518,6 @@
     "termines": 0
    }
   },
-  "maj": "2026-12-20T16:03:21Z"
+  "maj": "2026-12-20T16:24:54Z"
  }
 }
