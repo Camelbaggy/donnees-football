@@ -2519,5 +2519,96 @@
    }
   },
   "maj": "2026-12-20T22:40:51Z"
+ },
+ "2026-12-21": {
+  "statut": "partiel",
+  "ligues": {
+   "por": {
+    "statut": "partiel",
+    "matchs": 2,
+    "termines": 0
+   },
+   "ned": {
+    "statut": "aucun_match",
+    "matchs": 0,
+    "termines": 0
+   },
+   "bel": {
+    "statut": "aucun_match",
+    "matchs": 0,
+    "termines": 0
+   },
+   "tur": {
+    "statut": "partiel",
+    "matchs": 1,
+    "termines": 0
+   },
+   "aut": {
+    "statut": "aucun_match",
+    "matchs": 0,
+    "termines": 0
+   },
+   "gre": {
+    "statut": "aucun_match",
+    "matchs": 0,
+    "termines": 0
+   },
+   "nor": {
+    "statut": "aucun_match",
+    "matchs": 0,
+    "termines": 0
+   },
+   "eng2": {
+    "statut": "aucun_match",
+    "matchs": 0,
+    "termines": 0
+   },
+   "bl2": {
+    "statut": "aucun_match",
+    "matchs": 0,
+    "termines": 0
+   },
+   "sb": {
+    "statut": "aucun_match",
+    "matchs": 0,
+    "termines": 0
+   },
+   "ll2": {
+    "statut": "partiel",
+    "matchs": 1,
+    "termines": 0
+   },
+   "den": {
+    "statut": "aucun_match",
+    "matchs": 0,
+    "termines": 0
+   },
+   "cze": {
+    "statut": "aucun_match",
+    "matchs": 0,
+    "termines": 0
+   },
+   "pol": {
+    "statut": "aucun_match",
+    "matchs": 0,
+    "termines": 0
+   },
+   "sui": {
+    "statut": "aucun_match",
+    "matchs": 0,
+    "termines": 0
+   },
+   "cyp": {
+    "statut": "partiel",
+    "matchs": 2,
+    "termines": 0
+   },
+   "fl3": {
+    "statut": "aucun_match",
+    "matchs": 0,
+    "termines": 0
+   }
+  },
+  "maj": "2026-12-20T23:12:02Z"
  }
 }
