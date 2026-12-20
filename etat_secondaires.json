@@ -2450,7 +2450,7 @@
    "tur": {
     "statut": "partiel",
     "matchs": 3,
-    "termines": 1
+    "termines": 2
    },
    "aut": {
     "statut": "aucun_match",
@@ -2485,7 +2485,7 @@
    "ll2": {
     "statut": "partiel",
     "matchs": 5,
-    "termines": 0
+    "termines": 1
    },
    "den": {
     "statut": "aucun_match",
@@ -2505,12 +2505,12 @@
    "sui": {
     "statut": "partiel",
     "matchs": 3,
-    "termines": 0
+    "termines": 1
    },
    "cyp": {
     "statut": "partiel",
     "matchs": 3,
-    "termines": 0
+    "termines": 1
    },
    "fl3": {
     "statut": "aucun_match",
@@ -2518,6 +2518,6 @@
     "termines": 0
    }
   },
-  "maj": "2026-12-20T14:58:09Z"
+  "maj": "2026-12-20T15:19:30Z"
  }
 }
