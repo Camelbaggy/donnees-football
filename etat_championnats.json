@@ -920,7 +920,7 @@
    "liga": {
     "statut": "partiel",
     "matchs": 5,
-    "termines": 2
+    "termines": 4
    },
    "sa": {
     "statut": "partiel",
@@ -933,6 +933,6 @@
     "termines": 2
    }
   },
-  "maj": "2026-12-20T19:03:42Z"
+  "maj": "2026-12-20T19:36:07Z"
  }
 }
