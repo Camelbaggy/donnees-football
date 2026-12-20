@@ -2440,7 +2440,7 @@
    "ned": {
     "statut": "partiel",
     "matchs": 5,
-    "termines": 1
+    "termines": 3
    },
    "bel": {
     "statut": "partiel",
@@ -2518,6 +2518,6 @@
     "termines": 0
    }
   },
-  "maj": "2026-12-20T15:19:30Z"
+  "maj": "2026-12-20T16:03:21Z"
  }
 }
