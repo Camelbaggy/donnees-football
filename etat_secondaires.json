@@ -2448,9 +2448,9 @@
     "termines": 2
    },
    "tur": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 3,
-    "termines": 2
+    "termines": 3
    },
    "aut": {
     "statut": "aucun_match",
@@ -2460,7 +2460,7 @@
    "gre": {
     "statut": "partiel",
     "matchs": 4,
-    "termines": 2
+    "termines": 3
    },
    "nor": {
     "statut": "aucun_match",
@@ -2478,9 +2478,9 @@
     "termines": 3
    },
    "sb": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 2,
-    "termines": 1
+    "termines": 2
    },
    "ll2": {
     "statut": "partiel",
@@ -2518,6 +2518,6 @@
     "termines": 0
    }
   },
-  "maj": "2026-12-20T17:50:37Z"
+  "maj": "2026-12-20T18:51:36Z"
  }
 }
