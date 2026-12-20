@@ -131,13 +131,13 @@
     "edition": "2026-27",
     "statut": "partiel",
     "matchs": 11,
-    "termines": 5,
+    "termines": 10,
     "tours": [
      "round-of-64"
     ],
     "pro": true
    }
   },
-  "maj": "2026-12-20T16:27:13Z"
+  "maj": "2026-12-20T18:42:25Z"
  }
 }
