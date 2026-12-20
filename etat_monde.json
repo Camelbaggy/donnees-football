@@ -472,7 +472,7 @@
    "mar": {
     "statut": "partiel",
     "matchs": 2,
-    "termines": 0
+    "termines": 1
    },
    "alg": {
     "statut": "aucun_match",
@@ -525,6 +525,6 @@
     "termines": 0
    }
   },
-  "maj": "2026-12-20T15:39:02Z"
+  "maj": "2026-12-20T18:49:40Z"
  }
 }
