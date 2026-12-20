@@ -482,7 +482,7 @@
    "rsa": {
     "statut": "partiel",
     "matchs": 4,
-    "termines": 0
+    "termines": 1
    },
    "tun": {
     "statut": "partiel",
@@ -525,6 +525,6 @@
     "termines": 0
    }
   },
-  "maj": "2026-12-19T23:07:28Z"
+  "maj": "2026-12-20T11:03:24Z"
  }
 }
