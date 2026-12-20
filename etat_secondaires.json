@@ -2445,7 +2445,7 @@
    "bel": {
     "statut": "partiel",
     "matchs": 4,
-    "termines": 0
+    "termines": 1
    },
    "tur": {
     "statut": "partiel",
@@ -2475,7 +2475,7 @@
    "bl2": {
     "statut": "partiel",
     "matchs": 3,
-    "termines": 0
+    "termines": 2
    },
    "sb": {
     "statut": "partiel",
@@ -2518,6 +2518,6 @@
     "termines": 0
    }
   },
-  "maj": "2026-12-20T13:23:51Z"
+  "maj": "2026-12-20T14:37:10Z"
  }
 }
