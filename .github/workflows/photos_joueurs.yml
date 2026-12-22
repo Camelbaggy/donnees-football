@@ -64,6 +64,8 @@ jobs:
         env:
           PYTHONUNBUFFERED: "1"
           FORCER_INPUT: ${{ inputs.forcer }}
+          TRANSFERMARKT_BASE: ${{ vars.TRANSFERMARKT_BASE }}
+          TRANSFERMARKT_SOURCE: ${{ vars.TRANSFERMARKT_SOURCE }}
         run: |
           FORCER=""
           if [ "$FORCER_INPUT" = "true" ]; then FORCER="--forcer"; fi

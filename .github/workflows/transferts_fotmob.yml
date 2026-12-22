@@ -44,6 +44,8 @@ jobs:
       - name: Transferts et valeurs
         env:
           PYTHONUNBUFFERED: "1"
+          TRANSFERMARKT_BASE: ${{ vars.TRANSFERMARKT_BASE }}
+          TRANSFERMARKT_SOURCE: ${{ vars.TRANSFERMARKT_SOURCE }}
         run: |
           # Transfermarkt d'abord (délai de 24 h interne ; nationalités, clubs des transferts, relevé Hugging Face) : jamais bloquant
           python code/transfermarkt.py --donnees . --coupes code || echo "[WARN] Transfermarkt non mis à jour"

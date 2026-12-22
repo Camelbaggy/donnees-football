@@ -45,6 +45,8 @@ jobs:
           path: code
           sparse-checkout: |
             *.py
+            alias_clubs_historique.json
+            departages_titres.json
           sparse-checkout-cone-mode: false
       - uses: actions/setup-python@v5
         with:
