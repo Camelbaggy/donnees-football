@@ -2555,7 +2555,7 @@
    "por": {
     "statut": "partiel",
     "matchs": 2,
-    "termines": 0
+    "termines": 1
    },
    "ned": {
     "statut": "aucun_match",
@@ -2638,6 +2638,6 @@
     "termines": 0
    }
   },
-  "maj": "2026-12-21T23:18:01Z"
+  "maj": "2026-12-22T20:51:09Z"
  }
 }
