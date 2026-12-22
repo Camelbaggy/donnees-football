@@ -36,3 +36,5 @@ Tout est en français (logs, messages de commit).
   Lancé par la veille (`battement.yml` / `veille_secours.yml` -> `veille_ligues.py`, famille « coupes nationales » : premier relevé du jour dès 9 h UTC même sans match, puis dès qu'un match est terminé depuis 2 h) ;
   pas d'alerte ntfy d'échec. `etat_coupes_nationales.json` (racine) est lu par la veille et par la notification commune (Trophée toujours, Coupe de France dès les 32es ou si un club de L1 / L2 joue).
 - `reconstitution_coupes_nationales.yml` (dispatch : `coupes`, `du` ; auto-relance, groupe `coupes-nationales`) : jours passés sans fichier (`coupes_nationales.py --reconstituer`), jamais d'état ni de notification.
+- `transferts_recents.yml` (dispatch : `ref` ; groupe `transferts-recents`, ~2 min) : derniers mouvements annoncés de chaque championnat (`alertes_transferts.py` du dépôt de code, FotMob) -> `championnats/transferts/alertes.json`
+  (48 h, lu par le serveur de notifications de l'appli), `recents.json` (10 jours, page Transferts), `alertes_vus.json` (mémoire). Lancé par la veille : 60 min en mercato, 30 min les derniers jours, sinon 6 h.
