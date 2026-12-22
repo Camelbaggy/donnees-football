@@ -1,0 +1,47 @@
+name: Transferts récents (alertes de l'appli)
+
+# Derniers mouvements annoncés de chaque championnat suivi : alertes_transferts.py (code de Camelbaggy/coupes-europe, branche `ref`), une page FotMob
+# par championnat (~45 requêtes, ~2 min) -> championnats/transferts/{alertes,recents,alertes_vus}.json. alertes.json est lu par le serveur de notifications
+# (clubs et joueurs favoris), recents.json par la page Transferts. Lancé par la veille (veille_ligues.py, passage_transferts) : toutes les 60 min pendant
+# un mercato, 30 min les derniers jours, sinon 6 h. Distinct de transferts_fotmob.yml (historique complet, une fois par jour) ; aucune alerte d'échec.
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: 'Branche du code (coupes-europe) à utiliser'
+        required: false
+        default: 'main'
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: transferts-recents
+  cancel-in-progress: false
+
+jobs:
+  transferts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: Camelbaggy/coupes-europe
+          ref: ${{ inputs.ref || 'main' }}
+          path: code
+          sparse-checkout: |
+            *.py
+            /*.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Relevé
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: cd code && python alertes_transferts.py --donnees "$GITHUB_WORKSPACE"
+      - name: Publication
+        run: |
+          .github/scripts/publier.sh "chore: transferts récents"
