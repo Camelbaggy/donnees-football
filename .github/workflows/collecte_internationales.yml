@@ -47,6 +47,7 @@ jobs:
           sparse-checkout: |
             *.py
             /*.json
+            clubs/*.json
           sparse-checkout-cone-mode: false
       - uses: actions/setup-python@v5
         with:
@@ -66,7 +67,7 @@ jobs:
         env:
           PYTHONUNBUFFERED: "1"
         run: |
-          cd code && python fiches_internationales.py --donnees "$GITHUB_WORKSPACE" --budget-joueurs 3 || echo "::warning::fiches internationales non mises à jour"
+          cd code && python fiches_internationales.py --donnees "$GITHUB_WORKSPACE" --coupes "$GITHUB_WORKSPACE/code" --budget-joueurs 3 || echo "::warning::fiches internationales non mises à jour"
       - name: Publication
         env:
           DATE: ${{ inputs.date }}

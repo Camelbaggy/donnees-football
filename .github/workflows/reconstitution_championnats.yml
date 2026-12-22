@@ -41,7 +41,10 @@ jobs:
           sparse-checkout: |
             *.py
             alias_equipes_wiki.json
+            alias_clubs_historique.json
+            departages_titres.json
             clubs/*.json
+            clubs/historique/*.json
             soirees/*.json
           sparse-checkout-cone-mode: false
       - uses: actions/setup-python@v5
