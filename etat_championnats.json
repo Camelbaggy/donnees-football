@@ -1042,5 +1042,41 @@
    }
   },
   "maj": "2026-12-22T23:08:10Z"
+ },
+ "2026-12-24": {
+  "statut": "aucun_match",
+  "ligues": {
+   "fl1": {
+    "statut": "aucun_match",
+    "matchs": 0,
+    "termines": 0
+   },
+   "fl2": {
+    "statut": "aucun_match",
+    "matchs": 0,
+    "termines": 0
+   },
+   "pl": {
+    "statut": "aucun_match",
+    "matchs": 0,
+    "termines": 0
+   },
+   "liga": {
+    "statut": "aucun_match",
+    "matchs": 0,
+    "termines": 0
+   },
+   "sa": {
+    "statut": "aucun_match",
+    "matchs": 0,
+    "termines": 0
+   },
+   "bl": {
+    "statut": "aucun_match",
+    "matchs": 0,
+    "termines": 0
+   }
+  },
+  "maj": "2026-12-23T23:10:17Z"
  }
 }
