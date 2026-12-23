@@ -25,6 +25,12 @@ for essai in 1 2 3 4 5; do
   echo "Push refusé (essai $essai/5) : rebase sur origin puis nouvelle tentative"
   sleep $(( (RANDOM % 16) + 5 ))
   git pull --rebase -X theirs origin main || { git rebase --abort 2>/dev/null; true; }
+  # Deux collectes simultanées : le fichier agrégé de l'onglet Matchs est reconstruit d'après les fichiers réunis par le rebase (jamais bloquant)
+  if [ -f code/agrege_matchs.py ] && [ -d championnats ]; then
+    python3 code/agrege_matchs.py --donnees . || true
+    git add championnats/agrege_matchs.json 2>/dev/null || true
+    git diff --staged --quiet || git commit -q -m "chore: fichier agrégé des matchs"
+  fi
 done
 echo "::error::Échec du push après 5 essais"
 exit 1
