@@ -665,12 +665,12 @@
    "egy": {
     "statut": "partiel",
     "matchs": 3,
-    "termines": 0
+    "termines": 1
    },
    "mar": {
     "statut": "partiel",
     "matchs": 3,
-    "termines": 0
+    "termines": 1
    },
    "alg": {
     "statut": "aucun_match",
@@ -703,9 +703,9 @@
     "termines": 0
    },
    "uae": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 3,
-    "termines": 2
+    "termines": 3
    },
    "qat": {
     "statut": "aucun_match",
@@ -723,6 +723,6 @@
     "termines": 0
    }
   },
-  "maj": "2026-12-23T15:02:08Z"
+  "maj": "2026-12-23T18:14:01Z"
  }
 }
