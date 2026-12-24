@@ -731,7 +731,7 @@
    "egy": {
     "statut": "partiel",
     "matchs": 3,
-    "termines": 0
+    "termines": 1
    },
    "mar": {
     "statut": "partiel",
@@ -749,9 +749,9 @@
     "termines": 0
    },
    "tun": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 1,
-    "termines": 0
+    "termines": 1
    },
    "ksa": {
     "statut": "aucun_match",
@@ -769,9 +769,9 @@
     "termines": 0
    },
    "uae": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 2,
-    "termines": 0
+    "termines": 2
    },
    "qat": {
     "statut": "aucun_match",
@@ -789,6 +789,6 @@
     "termines": 0
    }
   },
-  "maj": "2026-12-23T23:08:55Z"
+  "maj": "2026-12-24T17:57:31Z"
  }
 }
