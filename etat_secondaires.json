@@ -1,35 +1,4 @@
 {
- "2026-10-24": {
-  "statut": "complet",
-  "ligues": {
-   "nor": {
-    "statut": "complet",
-    "matchs": 2,
-    "termines": 2
-   },
-   "por": {
-    "statut": "complet",
-    "matchs": 3,
-    "termines": 3
-   },
-   "ned": {
-    "statut": "complet",
-    "matchs": 3,
-    "termines": 3
-   },
-   "bel": {
-    "statut": "complet",
-    "matchs": 4,
-    "termines": 4
-   },
-   "gre": {
-    "statut": "complet",
-    "matchs": 3,
-    "termines": 3
-   }
-  },
-  "maj": "2026-11-26T06:43:07Z"
- },
  "2026-10-25": {
   "statut": "complet",
   "ligues": {
@@ -2790,5 +2759,96 @@
    }
   },
   "maj": "2026-12-23T23:09:36Z"
+ },
+ "2026-12-25": {
+  "statut": "aucun_match",
+  "ligues": {
+   "por": {
+    "statut": "aucun_match",
+    "matchs": 0,
+    "termines": 0
+   },
+   "ned": {
+    "statut": "aucun_match",
+    "matchs": 0,
+    "termines": 0
+   },
+   "bel": {
+    "statut": "aucun_match",
+    "matchs": 0,
+    "termines": 0
+   },
+   "tur": {
+    "statut": "aucun_match",
+    "matchs": 0,
+    "termines": 0
+   },
+   "aut": {
+    "statut": "aucun_match",
+    "matchs": 0,
+    "termines": 0
+   },
+   "gre": {
+    "statut": "aucun_match",
+    "matchs": 0,
+    "termines": 0
+   },
+   "nor": {
+    "statut": "aucun_match",
+    "matchs": 0,
+    "termines": 0
+   },
+   "eng2": {
+    "statut": "aucun_match",
+    "matchs": 0,
+    "termines": 0
+   },
+   "bl2": {
+    "statut": "aucun_match",
+    "matchs": 0,
+    "termines": 0
+   },
+   "sb": {
+    "statut": "aucun_match",
+    "matchs": 0,
+    "termines": 0
+   },
+   "ll2": {
+    "statut": "aucun_match",
+    "matchs": 0,
+    "termines": 0
+   },
+   "den": {
+    "statut": "aucun_match",
+    "matchs": 0,
+    "termines": 0
+   },
+   "cze": {
+    "statut": "aucun_match",
+    "matchs": 0,
+    "termines": 0
+   },
+   "pol": {
+    "statut": "aucun_match",
+    "matchs": 0,
+    "termines": 0
+   },
+   "sui": {
+    "statut": "aucun_match",
+    "matchs": 0,
+    "termines": 0
+   },
+   "cyp": {
+    "statut": "aucun_match",
+    "matchs": 0,
+    "termines": 0
+   },
+   "fl3": {
+    "statut": "aucun_match",
+    "matchs": 0,
+    "termines": 0
+   }
+  },
+  "maj": "2026-12-24T23:08:34Z"
  }
 }
