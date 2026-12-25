@@ -815,9 +815,9 @@
     "termines": 0
    },
    "tun": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 2,
-    "termines": 0
+    "termines": 2
    },
    "ksa": {
     "statut": "aucun_match",
@@ -837,7 +837,7 @@
    "uae": {
     "statut": "partiel",
     "matchs": 2,
-    "termines": 0
+    "termines": 1
    },
    "qat": {
     "statut": "aucun_match",
@@ -855,6 +855,6 @@
     "termines": 0
    }
   },
-  "maj": "2026-12-24T23:03:42Z"
+  "maj": "2026-12-25T15:11:19Z"
  }
 }
