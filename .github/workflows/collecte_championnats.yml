@@ -3,8 +3,8 @@ name: Championnats (collecte d'un jour ou d'une plage)
 # Collecte ESPN (flux Opta) des championnats nationaux pour un jour ou une plage de jours et publie championnats/ sur main.
 # Le code est celui de Camelbaggy/coupes-europe (dépôt public), branche `ref` (main par défaut) : run_ligues.py.
 # Étape 3 : lancé chaque jour par la veille (battement.yml / veille_secours.yml, veille_ligues.py) avec `date` ; écrit aussi
-# etat_championnats.json (lu par la veille et par la notification commune du dépôt de code). Échec = alerte ntfy (secret
-# NTFY_TOPIC de ce dépôt ; absent = simulation), une par jour et par cause.
+# etat_championnats.json (lu par la veille et par la notification commune du dépôt de code). Échec = annoncé dans l'appli
+# par le serveur de notifications (coupes-europe, serveur-notifs/src/pannes.js) ; ntfy coupé le 25/12/2026.
 on:
   workflow_dispatch:
     inputs:
@@ -88,7 +88,7 @@ jobs:
       - name: Alerte d'échec
         if: failure()
         env:
-          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          # ntfy coupé (25/12/2026) : les pannes sont annoncées dans l'appli par le serveur (coupes-europe, serveur-notifs/src/pannes.js) ; ici, trace dans le journal
           JOUR: ${{ inputs.date || inputs.du }}
         run: |
           J=${JOUR:-$(date -u +%F)}
