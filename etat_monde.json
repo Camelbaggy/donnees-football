@@ -792,7 +792,7 @@
   "maj": "2026-12-25T00:08:25Z"
  },
  "2026-12-25": {
-  "statut": "partiel",
+  "statut": "complet",
   "ligues": {
    "egy": {
     "statut": "aucun_match",
@@ -800,14 +800,14 @@
     "termines": 0
    },
    "mar": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 1,
-    "termines": 0
+    "termines": 1
    },
    "alg": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 1,
-    "termines": 0
+    "termines": 1
    },
    "rsa": {
     "statut": "aucun_match",
@@ -835,9 +835,9 @@
     "termines": 0
    },
    "uae": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 2,
-    "termines": 1
+    "termines": 2
    },
    "qat": {
     "statut": "aucun_match",
@@ -855,6 +855,6 @@
     "termines": 0
    }
   },
-  "maj": "2026-12-25T15:11:19Z"
+  "maj": "2026-12-25T20:52:49Z"
  }
 }
