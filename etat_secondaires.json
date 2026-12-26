@@ -2790,7 +2790,7 @@
   "maj": "2026-12-24T23:08:34Z"
  },
  "2026-12-26": {
-  "statut": "partiel",
+  "statut": "complet",
   "ligues": {
    "por": {
     "statut": "aucun_match",
@@ -2803,9 +2803,9 @@
     "termines": 0
    },
    "bel": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 5,
-    "termines": 3
+    "termines": 5
    },
    "tur": {
     "statut": "aucun_match",
@@ -2878,6 +2878,6 @@
     "termines": 0
    }
   },
-  "maj": "2026-12-26T19:24:54Z"
+  "maj": "2026-12-26T21:51:46Z"
  }
 }
