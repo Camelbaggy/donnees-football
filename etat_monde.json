@@ -868,12 +868,12 @@
    "mar": {
     "statut": "partiel",
     "matchs": 3,
-    "termines": 1
+    "termines": 2
    },
    "alg": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 1,
-    "termines": 0
+    "termines": 1
    },
    "rsa": {
     "statut": "aucun_match",
@@ -921,6 +921,6 @@
     "termines": 0
    }
   },
-  "maj": "2026-12-26T18:39:48Z"
+  "maj": "2026-12-26T20:26:33Z"
  }
 }
