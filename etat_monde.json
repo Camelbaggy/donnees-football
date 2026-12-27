@@ -927,14 +927,14 @@
   "statut": "partiel",
   "ligues": {
    "egy": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 2,
-    "termines": 1
+    "termines": 2
    },
    "mar": {
     "statut": "partiel",
     "matchs": 4,
-    "termines": 1
+    "termines": 3
    },
    "alg": {
     "statut": "aucun_match",
@@ -987,6 +987,6 @@
     "termines": 0
    }
   },
-  "maj": "2026-12-27T19:09:11Z"
+  "maj": "2026-12-27T21:53:19Z"
  }
 }
