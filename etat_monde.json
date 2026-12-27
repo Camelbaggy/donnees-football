@@ -929,12 +929,12 @@
    "egy": {
     "statut": "partiel",
     "matchs": 2,
-    "termines": 0
+    "termines": 1
    },
    "mar": {
     "statut": "partiel",
     "matchs": 4,
-    "termines": 0
+    "termines": 1
    },
    "alg": {
     "statut": "aucun_match",
@@ -987,6 +987,6 @@
     "termines": 0
    }
   },
-  "maj": "2026-12-27T16:31:54Z"
+  "maj": "2026-12-27T19:09:11Z"
  }
 }
