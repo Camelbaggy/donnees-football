@@ -1167,7 +1167,7 @@
    "pl": {
     "statut": "partiel",
     "matchs": 3,
-    "termines": 1
+    "termines": 2
    },
    "liga": {
     "statut": "aucun_match",
@@ -1185,6 +1185,6 @@
     "termines": 0
    }
   },
-  "maj": "2026-12-27T16:11:47Z"
+  "maj": "2026-12-27T18:39:51Z"
  }
 }
