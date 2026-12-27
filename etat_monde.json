@@ -858,7 +858,7 @@
   "maj": "2026-12-25T20:52:49Z"
  },
  "2026-12-26": {
-  "statut": "partiel",
+  "statut": "complet",
   "ligues": {
    "egy": {
     "statut": "aucun_match",
@@ -866,9 +866,9 @@
     "termines": 0
    },
    "mar": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 3,
-    "termines": 2
+    "termines": 3
    },
    "alg": {
     "statut": "complet",
@@ -921,7 +921,7 @@
     "termines": 0
    }
   },
-  "maj": "2026-12-26T20:26:33Z"
+  "maj": "2026-12-27T00:10:53Z"
  },
  "2026-12-27": {
   "statut": "partiel",
