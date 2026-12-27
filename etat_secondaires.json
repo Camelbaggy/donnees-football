@@ -2853,9 +2853,9 @@
   "statut": "partiel",
   "ligues": {
    "por": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 1,
-    "termines": 0
+    "termines": 1
    },
    "ned": {
     "statut": "aucun_match",
@@ -2938,6 +2938,6 @@
     "termines": 0
    }
   },
-  "maj": "2026-12-27T17:06:43Z"
+  "maj": "2026-12-27T17:37:30Z"
  }
 }
