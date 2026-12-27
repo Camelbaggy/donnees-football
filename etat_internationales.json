@@ -151,19 +151,19 @@
   "maj": "2026-12-22T01:44:44Z"
  },
  "2026-12-27": {
-  "statut": "partiel",
+  "statut": "complet",
   "matchs": 1,
-  "termines": 0,
+  "termines": 1,
   "comps": {
    "acle": {
     "edition": 2027,
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 1,
-    "termines": 0,
+    "termines": 1,
     "france": false,
     "phase_finale": false
    }
   },
-  "maj": "2026-12-26T23:04:01Z"
+  "maj": "2026-12-27T18:06:54Z"
  }
 }
