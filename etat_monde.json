@@ -947,9 +947,9 @@
     "termines": 0
    },
    "tun": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 4,
-    "termines": 0
+    "termines": 4
    },
    "ksa": {
     "statut": "aucun_match",
@@ -987,6 +987,6 @@
     "termines": 0
    }
   },
-  "maj": "2026-12-26T23:04:29Z"
+  "maj": "2026-12-27T16:31:54Z"
  }
 }
