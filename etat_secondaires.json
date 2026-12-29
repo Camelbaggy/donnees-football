@@ -3008,9 +3008,9 @@
     "termines": 0
    },
    "eng2": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 12,
-    "termines": 11
+    "termines": 12
    },
    "bl2": {
     "statut": "aucun_match",
@@ -3058,6 +3058,6 @@
     "termines": 0
    }
   },
-  "maj": "2026-12-29T22:14:04Z"
+  "maj": "2026-12-29T22:35:30Z"
  }
 }
