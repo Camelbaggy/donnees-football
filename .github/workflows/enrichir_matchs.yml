@@ -5,7 +5,7 @@ name: Enrichissement des matchs (notes, momentum, mi-temps, xG)
 # Les notes des joueurs et le momentum restent calculés à 100 % en interne (`ratings.py`, `uefa.py`).
 on:
   schedule:
-    - cron: '45 5 * * 2'
+    - cron: '45 5 * * *'
   workflow_dispatch:
     inputs:
       famille:
