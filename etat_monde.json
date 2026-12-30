@@ -1165,9 +1165,9 @@
     "termines": 0
    },
    "uae": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 3,
-    "termines": 2
+    "termines": 3
    },
    "qat": {
     "statut": "aucun_match",
@@ -1185,6 +1185,6 @@
     "termines": 0
    }
   },
-  "maj": "2026-12-30T15:03:19Z"
+  "maj": "2026-12-30T18:01:03Z"
  }
 }
