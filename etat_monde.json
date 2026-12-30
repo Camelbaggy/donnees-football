@@ -1186,5 +1186,71 @@
    }
   },
   "maj": "2026-12-30T22:18:50Z"
+ },
+ "2026-12-31": {
+  "statut": "partiel",
+  "ligues": {
+   "egy": {
+    "statut": "aucun_match",
+    "matchs": 0,
+    "termines": 0
+   },
+   "mar": {
+    "statut": "aucun_match",
+    "matchs": 0,
+    "termines": 0
+   },
+   "alg": {
+    "statut": "aucun_match",
+    "matchs": 0,
+    "termines": 0
+   },
+   "rsa": {
+    "statut": "aucun_match",
+    "matchs": 0,
+    "termines": 0
+   },
+   "tun": {
+    "statut": "aucun_match",
+    "matchs": 0,
+    "termines": 0
+   },
+   "ksa": {
+    "statut": "partiel",
+    "matchs": 3,
+    "termines": 0
+   },
+   "jpn": {
+    "statut": "aucun_match",
+    "matchs": 0,
+    "termines": 0
+   },
+   "kor": {
+    "statut": "aucun_match",
+    "matchs": 0,
+    "termines": 0
+   },
+   "uae": {
+    "statut": "aucun_match",
+    "matchs": 0,
+    "termines": 0
+   },
+   "qat": {
+    "statut": "aucun_match",
+    "matchs": 0,
+    "termines": 0
+   },
+   "ofcpl": {
+    "statut": "aucun_match",
+    "matchs": 0,
+    "termines": 0
+   },
+   "nzl": {
+    "statut": "aucun_match",
+    "matchs": 0,
+    "termines": 0
+   }
+  },
+  "maj": "2026-12-30T23:11:34Z"
  }
 }
