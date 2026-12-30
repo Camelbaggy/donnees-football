@@ -55,7 +55,8 @@ jobs:
           [ -n "$DEPUIS" ] && args=(--donnees "$GITHUB_WORKSPACE" --budget-min 40 --depuis "$DEPUIS")
           cd code && python videos_matchs.py "${args[@]}"
       - name: Publication
-        run: .github/scripts/publier.sh "chore: résumés vidéo"
+        run: |
+          .github/scripts/publier.sh "chore: résumés vidéo"
       - name: Suite du rattrapage
         if: success() && inputs.depuis != '' && steps.videos.outputs.restants != '0' && steps.videos.outputs.lus != '0'
         env:
