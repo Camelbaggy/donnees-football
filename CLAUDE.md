@@ -39,4 +39,4 @@ Tout est en français (logs, messages de commit).
 - `transferts_recents.yml` (dispatch : `ref` ; groupe `transferts-recents`, ~2 min) : derniers mouvements annoncés de chaque championnat (`alertes_transferts.py` du dépôt de code, FotMob) -> `championnats/transferts/alertes.json`
   (48 h, lu par le serveur de notifications de l'appli), `recents.json` (10 jours, page Transferts), `alertes_vus.json` (mémoire). Lancé par la veille : 60 min en mercato, 30 min les derniers jours, sinon 6 h.
 - `videos.yml` (dispatch : `depuis` = rattrapage auto-relancé, `ref` ; groupe `videos`) : résumés vidéo officiels (`videos_matchs.py` du dépôt de code, règles dans `docs/regles/videos.md` là-bas) -> `championnats/videos/`.
-  Lancé par la veille toutes les heures (3 h la nuit). Secret facultatif `YOUTUBE_API_KEY` (pays bloqués, durée) ; pas d'alerte d'échec.
+  Lancé par la veille toutes les heures, nuit comprise. Secret facultatif `YOUTUBE_API_KEY` (pays bloqués, durée) ; pas d'alerte d'échec.

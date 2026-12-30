@@ -1,7 +1,7 @@
 name: Résumés vidéo officiels
 
 # Résumé YouTube officiel de chaque match : videos_matchs.py (code de Camelbaggy/coupes-europe, branche `ref`) -> championnats/videos/<comp>.json + etat.json.
-# Lancé par la veille (veille_ligues.py, passage_videos) toutes les heures, 3 h la nuit : matchs des 10 derniers jours. `depuis` : rattrapage de la saison
+# Lancé par la veille (veille_ligues.py, passage_videos) toutes les heures, nuit comprise : matchs des 10 derniers jours. `depuis` : rattrapage de la saison
 # (budget plus long, se relance tant qu'il reste des matchs). Secret facultatif YOUTUBE_API_KEY (contrôle des pays bloqués) ; aucune alerte d'échec.
 on:
   workflow_dispatch:
