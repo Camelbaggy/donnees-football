@@ -1,0 +1,65 @@
+name: Résumés vidéo officiels
+
+# Résumé YouTube officiel de chaque match : videos_matchs.py (code de Camelbaggy/coupes-europe, branche `ref`) -> championnats/videos/<comp>.json + etat.json.
+# Lancé par la veille (veille_ligues.py, passage_videos) toutes les heures, 3 h la nuit : matchs des 10 derniers jours. `depuis` : rattrapage de la saison
+# (budget plus long, se relance tant qu'il reste des matchs). Secret facultatif YOUTUBE_API_KEY (contrôle des pays bloqués) ; aucune alerte d'échec.
+on:
+  workflow_dispatch:
+    inputs:
+      depuis:
+        description: 'Rattrapage : premier jour (AAAA-MM-JJ) ; vide = 10 derniers jours'
+        required: false
+        default: ''
+        type: string
+      ref:
+        description: 'Branche du code (coupes-europe) à utiliser'
+        required: false
+        default: 'main'
+        type: string
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: videos
+  cancel-in-progress: false
+
+jobs:
+  videos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: Camelbaggy/coupes-europe
+          ref: ${{ inputs.ref || 'main' }}
+          path: code
+          sparse-checkout: |
+            *.py
+            /*.json
+            soirees/*.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Relevé
+        id: videos
+        env:
+          PYTHONUNBUFFERED: "1"
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          DEPUIS: ${{ inputs.depuis }}
+        run: |
+          args=(--donnees "$GITHUB_WORKSPACE" --budget-min 12)
+          [ -n "$DEPUIS" ] && args=(--donnees "$GITHUB_WORKSPACE" --budget-min 40 --depuis "$DEPUIS")
+          cd code && python videos_matchs.py "${args[@]}"
+      - name: Publication
+        run: .github/scripts/publier.sh "chore: résumés vidéo"
+      - name: Suite du rattrapage
+        if: success() && inputs.depuis != '' && steps.videos.outputs.restants != '0' && steps.videos.outputs.lus != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEPUIS: ${{ inputs.depuis }}
+          REF: ${{ inputs.ref || 'main' }}
+        run: gh workflow run videos.yml --repo "$GITHUB_REPOSITORY" --ref main -f "depuis=$DEPUIS" -f "ref=$REF"
