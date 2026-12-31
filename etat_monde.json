@@ -1188,7 +1188,7 @@
   "maj": "2026-12-30T22:18:50Z"
  },
  "2026-12-31": {
-  "statut": "partiel",
+  "statut": "complet",
   "ligues": {
    "egy": {
     "statut": "aucun_match",
@@ -1216,9 +1216,9 @@
     "termines": 0
    },
    "ksa": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 3,
-    "termines": 2
+    "termines": 3
    },
    "jpn": {
     "statut": "aucun_match",
@@ -1251,6 +1251,6 @@
     "termines": 0
    }
   },
-  "maj": "2026-12-31T17:17:34Z"
+  "maj": "2026-12-31T19:13:28Z"
  }
 }
