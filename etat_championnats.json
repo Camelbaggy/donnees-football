@@ -1366,5 +1366,41 @@
    }
   },
   "maj": "2027-01-01T22:07:31Z"
+ },
+ "2027-01-02": {
+  "statut": "partiel",
+  "ligues": {
+   "fl1": {
+    "statut": "partiel",
+    "matchs": 5,
+    "termines": 0
+   },
+   "fl2": {
+    "statut": "partiel",
+    "matchs": 6,
+    "termines": 0
+   },
+   "pl": {
+    "statut": "partiel",
+    "matchs": 7,
+    "termines": 0
+   },
+   "liga": {
+    "statut": "partiel",
+    "matchs": 4,
+    "termines": 0
+   },
+   "sa": {
+    "statut": "partiel",
+    "matchs": 5,
+    "termines": 0
+   },
+   "bl": {
+    "statut": "aucun_match",
+    "matchs": 0,
+    "termines": 0
+   }
+  },
+  "maj": "2027-01-01T23:11:55Z"
  }
 }
