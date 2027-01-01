@@ -3150,7 +3150,7 @@
   "maj": "2026-12-30T23:13:21Z"
  },
  "2027-01-01": {
-  "statut": "partiel",
+  "statut": "complet",
   "ligues": {
    "por": {
     "statut": "aucun_match",
@@ -3188,9 +3188,9 @@
     "termines": 0
    },
    "eng2": {
-    "statut": "partiel",
+    "statut": "complet",
     "matchs": 12,
-    "termines": 11
+    "termines": 12
    },
    "bl2": {
     "statut": "aucun_match",
@@ -3238,6 +3238,6 @@
     "termines": 0
    }
   },
-  "maj": "2027-01-01T17:11:25Z"
+  "maj": "2027-01-01T19:38:33Z"
  }
 }
